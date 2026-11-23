@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MITTIKĀ — Primary Screen Design Specifications Showcase (Task 04 / Step 03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-paper: #FAFAFA;
+      --color-linen: #E3DDD5;
+      --color-warm-black: #2C241E;
+      --color-indigo-navy: #1C2A39;
+      --color-clay-red: #993333;
+      --color-warm-ochre: #E8A365;
+      --color-border-linen: #C8C2B8;
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Space Mono', monospace;
+
+      --radius-none: 0px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--color-linen);
+      color: var(--color-warm-black);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    /* Master Top Header */
+    .showcase-header {
+      background: var(--color-paper);
+      border-bottom: 1px solid var(--color-border-linen);
+      padding: 20px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-group h1 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--color-warm-black);
+    }
+
+    .brand-group p {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-clay-red);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .figma-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--color-indigo-navy);
+      color: var(--color-paper);
+      padding: 10px 20px;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      border: 1px solid var(--color-indigo-navy);
+      transition: background 0.2s ease;
+    }
+
+    .figma-badge:hover {
+      background: var(--color-clay-red);
+      border-color: var(--color-clay-red);
+    }
+
+    /* Navigation Bar */
+    .tab-bar {
+      background: var(--color-paper);
+      border-bottom: 1px solid var(--color-border-linen);
+      padding: 12px 48px;
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .tab-btn {
+      background: var(--color-linen);
+      border: 1px solid var(--color-border-linen);
+      padding: 8px 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--color-warm-black);
+      cursor: pointer;
+      border-radius: var(--radius-none);
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--color-indigo-navy);
+      color: var(--color-paper);
+      border-color: var(--color-indigo-navy);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1440px;
+      margin: 40px auto;
+      padding: 0 48px 80px 48px;
+    }
+
+    .section-view {
+      display: none;
+    }
+
+    .section-view.active {
+      display: block;
+    }
+
+    .spec-banner {
+      background: var(--color-paper);
+      border: 1px solid var(--color-border-linen);
+      padding: 24px 32px;
+      margin-bottom: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .spec-banner h2 {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--color-warm-black);
+    }
+
+    .spec-banner .meta-tags {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-warm-black);
+      opacity: 0.8;
+      display: flex;
+      gap: 20px;
+    }
+
+    .spec-banner .tag-red {
+      color: var(--color-clay-red);
+      font-weight: 700;
+    }
+
+    /* Artboard Preview Frame */
+    .artboard-container {
+      display: flex;
+      gap: 32px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .desktop-frame {
+      flex: 1;
+      min-width: 800px;
+      background: var(--color-paper);
+      border: 1px solid var(--color-border-linen);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mobile-frame {
+      width: 390px;
+      height: 844px;
+      background: var(--color-paper);
+      border: 2px solid var(--color-border-linen);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      position: relative;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+
+    .frame-label {
+      background: var(--color-indigo-navy);
+      color: var(--color-paper);
+      padding: 8px 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    /* Embedded Figma Image Displays */
+    .screenshot-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--color-border-linen);
+    }
+
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 32px;
+      margin-top: 32px;
+    }
+
+    .dossier-box {
+      background: var(--color-paper);
+      border: 1px solid var(--color-border-linen);
+      padding: 24px;
+    }
+
+    .dossier-box h3 {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--color-clay-red);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--color-border-linen);
+      padding-bottom: 8px;
+    }
+
+    .dossier-box p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--color-warm-black);
+      margin-bottom: 12px;
+    }
+
+    .dossier-box table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    .dossier-box th, .dossier-box td {
+      border: 1px solid var(--color-border-linen);
+      padding: 8px 12px;
+      text-align: left;
+    }
+
+    .dossier-box th {
+      background: var(--color-linen);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .dossier-box td {
+      font-family: var(--font-mono);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Master Top Header -->
+  <header class="showcase-header">
+    <div class="brand-group">
+      <h1>MITTIKĀ</h1>
+      <p>Stage 03 · Task 04 · Step 03: Primary Screen Design Specifications</p>
+    </div>
+    <div>
+      <a class="figma-badge" href="https://www.figma.com/design/IIedmd4bcqfHq21L9y09NY" target="_blank" rel="noopener">
+        <span>❖ OPEN FIGMA MASTER FILE (20 FRAMES)</span>
+        <span>→</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Navigation Tab Bar -->
+  <nav class="tab-bar">
+    <button class="tab-btn active" onclick="showTab('env01')">ENV-01: Entrance</button>
+    <button class="tab-btn" onclick="showTab('env02')">ENV-02: Central Gallery</button>
+    <button class="tab-btn" onclick="showTab('env03')">ENV-03: Textile Pavilion</button>
+    <button class="tab-btn" onclick="showTab('env04')">ENV-04: Brand Story</button>
+    <button class="tab-btn" onclick="showTab('view01')">VIEW-01: Lookbook</button>
+    <button class="tab-btn" onclick="showTab('ovl01')">OVL-01: Wayfinder</button>
+    <button class="tab-btn" onclick="showTab('ovl02')">OVL-02: PDP Drawer</button>
+    <button class="tab-btn" onclick="showTab('ovl03')">OVL-03: Textile Sheet</button>
+    <button class="tab-btn" onclick="showTab('ovl04')">OVL-04: Shopping Bag</button>
+    <button class="tab-btn" onclick="showTab('ovl05')">OVL-05: Order Review</button>
+    <button class="tab-btn" onclick="showTab('ovl06')">OVL-06: Customer Details</button>
+    <button class="tab-btn" onclick="showTab('ovl07')">OVL-07: Inquiry Receipt</button>
+  </nav>
+
+  <div class="container">
+
+    <!-- ENV-01 -->
+    <div id="env01" class="section-view active">
+      <div class="spec-banner">
+        <div>
+          <span class="tag-red">PRIMARY SPATIAL ENTRANCE</span>
+          <h2>ENV-01: Entrance Threshold</h2>
+        </div>
+        <div class="meta-tags">
+          <span>Viewport: 1440×900px & 390×844px</span>
+          <span>Figma Node: 3:2 (Desktop) & 9:2 (Mobile)</span>
+          <span>Surface: Solid Linen (#E3DDD5)</span>
+        </div>
+      </div>
+
+      <div class="artboard-container">
+        <div class="desktop-frame">
+          <div class="frame-label">FIGMA DESKTOP ARTBOARD (1440×900)</div>
+          <img class="screenshot-img" src="ENV_01_Entrance_Threshold.png" alt="ENV-01 Entrance Threshold">
+        </div>
+      </div>
+
+      <div class="dossier-grid">
+        <div class="dossier-box">
+          <h3>Architectural Composition & Visual Decisions</h3>
+          <p><strong>Monumental Portal Framing:</strong> The entrance is flanked by two solid Linen limestone piers establishing physical threshold compression. Ambient natural lighting pours raking shadows across the unadorned plaster plane.</p>
+          <p><strong>Monologue Card:</strong> A centered handmade Paper (#FAFAFA) monolith hosts the brand thesis in Recoleta 56px and Neutral Grotesque 15px. Pure 0px border radius, 1px hairline border.</p>
+          <p><strong>Dual-Path Hierarchy:</strong> Prominent primary CTA <code>[ ENTER THE GALLERY → ]</code> in Indigo Navy (#1C2A39) alongside secondary bypass link <code>Explore Collection Index</code> for direct commerce access.</p>
+        </div>
+        <div class="dossier-box">
+          <h3>Token & Contrast Compliance</h3>
+          <table>
+            <tr><th>Element</th><th>Token</th><th>Ratio</th></tr>
+            <tr><td>Ground</td><td>--surface-canvas-3d</td><td>Solid Linen</td></tr>
+            <tr><td>Hero Title</td><td>--text-primary on Paper</td><td>14.58:1 (AAA)</td></tr>
+            <tr><td>Primary CTA</td><td>--interactive-cta-bg</td><td>14.00:1 (AAA)</td></tr>
+            <tr><td>Metadata Tag</td><td>--color-clay-red</td><td>6.99:1 (AA)</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENV-02 -->
+    <div id="env02" class="section-view">
+      <div class="spec-banner">
+        <div>
+          <span class="tag-red">PRIMARY SPATIAL EXPLORATION</span>
+          <h2>ENV-02: Central Fashion Gallery</h2>
+        </div>
+        <div class="meta-tags">
+          <span>Viewport: 1440×900px & 390×844px</span>
+          <span>Figma Node: 3:25 (Desktop) & 9:16 (Mobile)</span>
+          <span>View Modes: Vista · Broadsheet · Index</span>
+        </div>
+      </div>
+
+      <div class="artboard-container">
+        <div class="desktop-frame" style="flex: 2;">
+          <div class="frame-label">FIGMA DESKTOP ARTBOARD (1440×900)</div>
+          <img class="screenshot-img" src="ENV_02_Central_Gallery.png" alt="ENV-02 Central Fashion Gallery">
+        </div>
+        <div class="mobile-frame">
+          <div class="frame-label">MOBILE ARTBOARD (390×844)</div>
+          <img class="screenshot-img" src="ENV_02_MOB_Central_Gallery.png" alt="ENV-02 Mobile Gallery">
+        </div>
+      </div>
+
+      <div class="dossier-grid">
+        <div class="dossier-box">
+          <h3>Colonnade Gallery & Inspection Dynamics</h3>
+          <p><strong>Modular Plinth Layout:</strong> Plinths 01–05 are positioned along an unadorned colonnade hall. Monolithic limestone plinths elevate each garment silhouette to eye level under diffuse 5500K daylight.</p>
+          <p><strong>Inspection Affordance:</strong> The central garment canvas hosts an unambiguous <code>[ INSPECT GARMENT ⊕ ]</code> button in Indigo Navy with Space Mono 11px bold typography. Clicking opens contextual PDP Drawer <code>OVL-02</code> without full viewport occlusion.</p>
+          <p><strong>Decoupled Mobile Architecture:</strong> On mobile, 3D WebGL operates as a stationary ambient vista while garments sit on a horizontal touch-swipe plinth carousel with discrete snap stops.</p>
+        </div>
+        <div class="dossier-box">
+          <h3>Interaction Invariants</h3>
+          <table>
+            <tr><th>Parameter</th><th>Specification</th></tr>
+            <tr><td>Touch Target</td><td>≥ 44×44px envelope</td></tr>
+            <tr><td>Bottom Dock</td><td>56px fixed with split Wayfinder</td></tr>
+            <tr><td>View Switcher</td><td>❖ VISTA | ▤ BROADSHEET | ▦ INDEX</td></tr>
+            <tr><td>Focus Restor.</td><td>Restores to originating plinth trigger</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENV-03 -->
+    <div id="env03" class="section-view">
+      <div class="spec-banner">
+        <div>
+          <span class="tag-red">TACTILE MATERIAL DISCOVERY</span>
+          <h2>ENV-03: Textile Pavilion & Tactile Loupe</h2>
+        </div>
+        <div class="meta-tags">
+          <span>Viewport: 1440×900px</span>
+          <span>Figma Node: 5:2 (Desktop) & 10:2 (Mobile)</span>
+          <span>Loupe: 2.0x Optical Macro</span>
+        </div>
+      </div>
+
+      <div class="artboard-container">
+        <div class="desktop-frame">
+          <div class="frame-label">FIGMA DESKTOP ARTBOARD (1440×900)</div>
+          <img class="screenshot-img" src="ENV_03_Textile_Pavilion.png" alt="ENV-03 Textile Pavilion">
+        </div>
+      </div>
+
+      <div class="dossier-grid">
+        <div class="dossier-box">
+          <h3>Rotunda Architecture & Optical Macro Loupe</h3>
+          <p><strong>14m Circular Rotunda:</strong> The chamber is rendered as a monumental circular rotunda with raking spotlights on fabric drape, highlighting warp/weft slub and natural indigo oxidation.</p>
+          <p><strong>Tactile Loupe Dock (MIN-13C-01):</strong> Dedicated $44\times 44\text{px}$ controls for <code>[ + 2.0x ZOOM ]</code> and <code>[ 1.0x RESET ]</code> provide seamless pointer and touch inspection without requiring manual pinch zoom.</p>
+          <p><strong>Tailored Manifestations Bridge:</strong> Immediate link to view garments tailored in the active fabric specimen (e.g. Architectural Indigo Coat).</p>
+        </div>
+        <div class="dossier-box">
+          <h3>Textile Governance Tokens</h3>
+          <table>
+            <tr><th>Property</th><th>Specification</th></tr>
+            <tr><td>Weave Specimen</td><td>Bengal 20s Desi Cotton Twill</td></tr>
+            <tr><td>Dye Chemistry</td><td>14-dip cold fermented natural indigo</td></tr>
+            <tr><td>Loupe Ratio</td><td>2.0× optical magnification</td></tr>
+            <tr><td>Loom Cluster</td><td>Phulia, Nadia District, West Bengal</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENV-04 -->
+    <div id="env04" class="section-view">
+      <div class="spec-banner">
+        <div>
+          <span class="tag-red">SPATIAL EDITORIAL SANCTUARY</span>
+          <h2>ENV-04: Brand Story</h2>
+        </div>
+        <div class="meta-tags">
+          <span>Viewport: 1440×1200px</span>
+          <span>Figma Node: 5:36 (Desktop) & 10:27 (Mobile)</span>
+          <span>Chapters: 5 Authentic Philosophical Pillars</span>
+        </div>
+      </div>
+
+      <div class="dossier-box" style="margin-bottom: 24px;">
+        <h3>Spatial Broadsheet Folio Composition</h3>
+        <p><strong>Concept 2 Sanctuary:</strong> A centered curatorial broadsheet folio ($760\text{px}$ width on `#FAFAFA` Paper) over solid unadorned Linen plaster (`#E3DDD5`). Full 100% native vertical browser scrolling with zero scroll hijacking.</p>
+        <p><strong>Clamped Left-Rail TOC:</strong> Clamped left-rail TOC ($\ge 1200\text{px}$, <code>max(24px, calc((100vw - 760px)/2 - 200px))</code>) tracks reading progress across all 5 verified chapters: <em>01. Mitti</em>, <em>02. Karigar</em>, <em>03. Poshak</em>, <em>04. The Curatorial Mind</em>, and <em>05. The Unhurried Wardrobe</em>.</p>
+      </div>
+    </div>
+
+    <!-- VIEW-01 -->
+    <div id="view01" class="section-view">
+      <div class="spec-banner">
+        <div>
+          <span class="tag-red">DIRECT COMMERCE CATALOG</span>
+          <h2>VIEW-01: Lookbook Index</h2>
+        </div>
+        <div class="meta-tags">
+          <span>Viewport: 1440×1200px</span>
+          <span>Figma Node: 5:67 (Desktop) & 10:43 (Mobile)</span>
+          <span>Layout: 12-Column Swiss Asymmetric Grid</span>
+        </div>
+      </div>
+
+      <div class="artboard-container">
+        <div class="desktop-frame">
+          <div class="frame-label">FIGMA DESKTOP ARTBOARD (1440×1200)</div>
+          <img class="screenshot-img" src="VIEW_01_Lookbook_Index.png" alt="VIEW-01 Lookbook Index">
+        </div>
+      </div>
+
+      <div class="dossier-grid">
+        <div class="dossier-box">
+          <h3>Swiss Editorial Catalog & Direct Commerce</h3>
+          <p><strong>Non-Spatial High-Density Grid:</strong> Designed for patrons seeking immediate direct commerce access without spatial navigation. 12-column Swiss grid with asymmetric vertical rhythm.</p>
+          <p><strong>Verified Catalog Filters:</strong> Filter pills strictly constrained to verified atelier assets: Silhouettes (Coats, Tunics, Trousers), Weaves (Matka Silk, Desi Cotton), and Dyes (Natural Indigo, Raw Ecru).</p>
+          <p><strong>Immediate Bag Affordance:</strong> Each card provides quick-look affordances and immediate <code>+ ADD TO BAG</code> triggers without requiring full PDP expansion.</p>
+        </div>
+        <div class="dossier-box">
+          <h3>Catalog Specification</h3>
+          <table>
+            <tr><th>Card Element</th><th>Token & Type</th></tr>
+            <tr><td>Image Frame</td><td>378×520px Linen matte fill</td></tr>
+            <tr><td>Card Title</td><td>Cormorant Garamond 22px Bold</td></tr>
+            <tr><td>Price Badge</td><td>Space Mono 13px Bold (Navy)</td></tr>
+            <tr><td>Add CTA</td><td>44px height Space Mono Bold</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- OVL-02 -->
+    <div id="ovl02" class="section-view">
+      <div class="spec-banner">
+        <div>
+          <span class="tag-red">CONTEXTUAL PRODUCT DRAWER</span>
+          <h2>OVL-02: Product Detail Drawer</h2>
+        </div>
+        <div class="meta-tags">
+          <span>Desktop: 520px Slide-Over</span>
+          <span>Mobile: 92dvh Bottom Sheet</span>
+          <span>Figma Node: 7:44 (Desktop) & 9:39 (Mobile)</span>
+        </div>
+      </div>
+
+      <div class="artboard-container">
+        <div class="desktop-frame">
+          <div class="frame-label">FIGMA DESKTOP ARTBOARD (1440×900)</div>
+          <img class="screenshot-img" src="OVL_02_Product_Detail_Drawer.png" alt="OVL-02 Product Detail Drawer">
+        </div>
+      </div>
+
+      <div class="dossier-grid">
+        <div class="dossier-box">
+          <h3>Curatorial Broadsheet (Direction B)</h3>
+          <p><strong>Story Before Spec:</strong> Opens as a 520px Paper (#FAFAFA) slide-over drawer over the 3D gallery canvas. The camera re-frames to 3/4 perspective, preserving spatial continuity.</p>
+          <p><strong>Proportion Selection:</strong> Size selection chips (38, 40, 42, 44) provide a minimum $44\times 44\text{px}$ touch target with multi-channel disabled states (strikethrough and dimmed fill).</p>
+          <p><strong>Inquiry Guarantee:</strong> Explains the bespoke consultation model: garments are hand-tailored upon consultation; zero online payment or instant inventory reservation.</p>
+        </div>
+        <div class="dossier-box">
+          <h3>Layer Stacking Architecture</h3>
+          <table>
+            <tr><th>Layer</th><th>z-index</th><th>State</th></tr>
+            <tr><td>Layer A: Modal Drawer</td><td>z: 60</td><td>Active focus trap</td></tr>
+            <tr><td>Layer B: Scrim</td><td>z: 55</td><td>Dismissible on click</td></tr>
+            <tr><td>Layer C: Canvas & HUD</td><td>z: 50</td><td>aria-hidden="true" inert</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- OVL-04 -->
+    <div id="ovl04" class="section-view">
+      <div class="spec-banner">
+        <div>
+          <span class="tag-red">INQUIRY FOLIO DRAWER</span>
+          <h2>OVL-04: Shopping Bag Drawer</h2>
+        </div>
+        <div class="meta-tags">
+          <span>Desktop: 520px Slide-Over</span>
+          <span>Mobile: 92dvh Bottom Sheet</span>
+          <span>Figma Node: 7:102 (Desktop) & 10:66 (Mobile)</span>
+        </div>
+      </div>
+
+      <div class="artboard-container">
+        <div class="desktop-frame">
+          <div class="frame-label">FIGMA DESKTOP ARTBOARD (1440×900)</div>
+          <img class="screenshot-img" src="OVL_04_Shopping_Bag_Drawer.png" alt="OVL-04 Shopping Bag Drawer">
+        </div>
+      </div>
+
+      <div class="dossier-grid">
+        <div class="dossier-box">
+          <h3>Folio Management & Quad-State Valuation</h3>
+          <p><strong>Folio Item Management:</strong> Displays selected garments, patron proportions, and fabric weight. Dedicated quantity stepper and removal affordances meet all WCAG $44\times 44\text{px}$ touch targets.</p>
+          <p><strong>Inquiry-Only Advisory:</strong> Linen advisory box alerts the patron that submitting initiates direct consultation with the atelier concierge.</p>
+          <p><strong>Quad-State Resilience:</strong> If a garment's pricing is pending consultation, the subtotal is completely suppressed, preventing erroneous calculations.</p>
+        </div>
+        <div class="dossier-box">
+          <h3>Folio Invariants</h3>
+          <table>
+            <tr><th>Rule</th><th>Enforcement</th></tr>
+            <tr><td>Payment Gateways</td><td>STRICTLY ZERO</td></tr>
+            <tr><td>Quantity Stepper</td><td>44×44px hit envelopes</td></tr>
+            <tr><td>Advisory Badge</td><td>Clay Red #993333 header</td></tr>
+            <tr><td>Primary CTA</td><td>52px Indigo Navy Button</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- OVL-07 -->
+    <div id="ovl07" class="section-view">
+      <div class="spec-banner">
+        <div>
+          <span class="tag-red">THE EDITORIAL RECEIPT</span>
+          <h2>OVL-07: Inquiry Confirmation State</h2>
+        </div>
+        <div class="meta-tags">
+          <span>Container: 720px Centered Broadsheet</span>
+          <span>Figma Node: 8:67 (Desktop) & 10:89 (Mobile)</span>
+          <span>Token: Authoritative Backend Reference</span>
+        </div>
+      </div>
+
+      <div class="artboard-container">
+        <div class="desktop-frame">
+          <div class="frame-label">FIGMA DESKTOP ARTBOARD (1440×960)</div>
+          <img class="screenshot-img" src="OVL_07_Inquiry_Confirmation.png" alt="OVL-07 Inquiry Confirmation">
+        </div>
+      </div>
+
+      <div class="dossier-grid">
+        <div class="dossier-box">
+          <h3>The Editorial Receipt & Reference Security</h3>
+          <p><strong>Craft Heritage Seal:</strong> A quiet Clay Red emblem (<code>M</code> in Recoleta) establishes dignified curatorial completion.</p>
+          <p><strong>Authoritative Backend Token:</strong> Renders <code>REF: ATELIER-2026-X892</code> with non-destructive copy affordance. Client-side lock and 7-layer deduplication defense prevent duplicate submissions.</p>
+          <p><strong>Concierge SLA Commitment:</strong> Outlines exact studio follow-up: senior textile concierge contact within 24 business hours to verify measurements before artisan hand-cutting.</p>
+        </div>
+        <div class="dossier-box">
+          <h3>Confirmation Governance</h3>
+          <table>
+            <tr><th>Field</th><th>Specification</th></tr>
+            <tr><td>Initial Focus</td><td>h2#inquiry-confirmation-title</td></tr>
+            <tr><td>Active Bag State</td><td>Decoupled from live bag</td></tr>
+            <tr><td>Duplicate Defense</td><td>7-layer architectural defense</td></tr>
+            <tr><td>Return Action</td><td>[ RETURN TO GALLERY → ]</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- OVL-01, OVL-03, OVL-05, OVL-06 -->
+    <div id="ovl01" class="section-view">
+      <div class="spec-banner">
+        <div><span class="tag-red">NAVIGATION OVERLAY</span><h2>OVL-01: Persistent HUD & Wayfinder</h2></div>
+        <div class="meta-tags"><span>Figma Node: 7:2</span><span>Width: 540px Monolith</span></div>
+      </div>
+      <div class="dossier-box">
+        <h3>Wayfinder Expanded Dropdown Specification</h3>
+        <p>Anchored directly below the HUD trigger. Features five destinations with dual-navigation hierarchy: 01 Entrance, 02 Central Gallery, 03 Textile Pavilion, 04 Brand Story, and 05 Lookbook Index. ESC key or backdrop dismissal restores focus to the trigger.</p>
+      </div>
+    </div>
+
+    <div id="ovl03" class="section-view">
+      <div class="spec-banner">
+        <div><span class="tag-red">MATERIAL DOSSIER</span><h2>OVL-03: Textile Detail Sheet</h2></div>
+        <div class="meta-tags"><span>Figma Node: 7:72</span><span>Width: 520px Drawer</span></div>
+      </div>
+      <div class="dossier-box">
+        <h3>Textile Archive Dossier Specification</h3>
+        <p>Comprehensive technical and craft dossier for each weave specimen. Includes pit-loom origin, GSM, yarn count, dye vat history, and "Tailored Manifestations in This Cloth" bridge directly linking to collection garments in the 3D gallery.</p>
+      </div>
+    </div>
+
+    <div id="ovl05" class="section-view">
+      <div class="spec-banner">
+        <div><span class="tag-red">CHECKOUT STEP 01</span><h2>OVL-05: Order Review Step</h2></div>
+        <div class="meta-tags"><span>Figma Node: 8:2</span><span>Width: 720px Centered Modal</span></div>
+      </div>
+      <div class="dossier-box">
+        <h3>Order Review Step Specification</h3>
+        <p>Fullscreen dialog over darkened gallery backdrop. Summarizes inquiry items and proportion requests. Embeds the Atelier Advisory Box (per MIN-14-03) reinforcing the non-transactional inquiry commerce model before patron contact collection.</p>
+      </div>
+    </div>
+
+    <div id="ovl06" class="section-view">
+      <div class="spec-banner">
+        <div><span class="tag-red">CHECKOUT STEP 02</span><h2>OVL-06: Customer Details & Inquiry</h2></div>
+        <div class="meta-tags"><span>Figma Node: 8:30</span><span>Width: 720px Centered Modal</span></div>
+      </div>
+      <div class="dossier-box">
+        <h3>Patron Contact & Preferences Specification</h3>
+        <p>Collects patron name, email, preferred contact channel (Telephone, Email, WhatsApp Concierge), and optional tailoring notes. Telephone is dynamically required if selected. Harmonized action button: <code>[ TRANSMIT INQUIRY → ]</code>.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function showTab(id) {
+      document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      const activeEl = document.getElementById(id);
+      if (activeEl) activeEl.classList.add('active');
+      event.target.classList.add('active');
+    }
+  </script>
+</body>
+</html>
