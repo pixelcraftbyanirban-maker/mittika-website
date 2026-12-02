@@ -12,10 +12,10 @@ if (!rootElement) {
   throw new Error('Failed to find root element in DOM');
 }
 
-// Isolated development preview trigger (preserves production App & ExperienceRouter intact)
-const isCinematicPreview =
-  typeof window !== 'undefined' &&
-  (window.location.search.includes('cinematic') || window.location.hash === '#cinematic');
+// The cinematic experience is the default entry; the original application remains available explicitly.
+const searchParams = new URLSearchParams(window.location.search);
+const isProductionExperience = searchParams.get('experience') === 'production';
+const isCinematicPreview = !isProductionExperience;
 
 // Dynamically import CinematicPrototype only when cinematic route is requested
 const CinematicPrototype = lazy(() =>
@@ -95,7 +95,7 @@ class CinematicErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBo
               <button
                 type="button"
                 onClick={() => {
-                  window.location.href = window.location.pathname;
+                  window.location.href = `${window.location.pathname}?experience=production`;
                 }}
                 className="px-3 py-1.5 border border-[#E3DDD5] text-[#FAFAFA] hover:bg-[#2C241E] transition-colors"
               >

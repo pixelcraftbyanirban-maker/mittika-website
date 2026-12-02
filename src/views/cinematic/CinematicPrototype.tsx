@@ -119,7 +119,7 @@ export const CinematicPrototype: React.FC = () => {
 
   const handleReturnToProduction = () => {
     if (typeof window !== 'undefined') {
-      window.location.href = window.location.pathname;
+      window.location.href = `${window.location.pathname}?experience=production`;
     }
   };
 
