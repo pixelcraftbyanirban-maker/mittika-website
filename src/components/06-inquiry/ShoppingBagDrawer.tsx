@@ -5,7 +5,13 @@ import { Drawer } from '../05-overlays/Drawer';
 import { Button } from '../01-actions/Button';
 import { Icons } from '../08-icons/Icons';
 
-export const ShoppingBagDrawer: React.FC = () => {
+export interface ShoppingBagDrawerProps {
+  onExploreCollection?: () => void;
+}
+
+export const ShoppingBagDrawer: React.FC<ShoppingBagDrawerProps> = ({
+  onExploreCollection,
+}) => {
   const { isBagOpen, closeBag, openOrderReview, navigateTo } = useNavigation();
   const { items, itemCount, removeItem, updateQuantity, totalValuation } = useBag();
 
@@ -16,7 +22,11 @@ export const ShoppingBagDrawer: React.FC = () => {
 
   const handleExplore = () => {
     closeBag();
-    navigateTo('GALLERY');
+    if (onExploreCollection) {
+      onExploreCollection();
+    } else {
+      navigateTo('GALLERY');
+    }
   };
 
   return (
@@ -72,50 +82,50 @@ export const ShoppingBagDrawer: React.FC = () => {
             {items.map((item) => (
               <div
                 key={`${item.garment.id}-${item.selectedSize}`}
-                className="bg-paper border border-neutral-300 p-4 space-y-3"
+                className="bg-[#FAFAFA] border border-[#E3DDD5] border-l-2 border-l-[#993333] p-4 space-y-3 text-[#2C241E]"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <h4 className="font-serif text-lg font-bold text-warm-black leading-snug">
+                  <h4 className="font-serif text-lg font-bold text-[#2C241E] leading-snug">
                     {item.garment.title}
                   </h4>
-                  <span className="font-mono text-sm font-bold text-indigo-navy shrink-0">
+                  <span className="font-mono text-sm font-bold text-[#993333] shrink-0">
                     {item.garment.pricing.display}
                   </span>
                 </div>
 
-                <p className="font-sans text-xs text-warm-black/70">
-              Selected size: {item.selectedSize} | Material details unconfirmed
+                <p className="font-sans text-xs text-[#2C241E]/80">
+                  Selected size: {item.selectedSize} | Material details unconfirmed
                 </p>
 
                 <div className="flex items-center justify-between pt-1">
-                  {/* Stepper matching Figma 7:116 */}
-                  <div className="flex items-center border border-neutral-300 bg-[#E3DDD5]/40 h-10 px-2 font-mono">
+                  {/* Stepper */}
+                  <div className="flex items-center bg-[#E3DDD5] border border-[#1C2A39]/20 h-10 px-2 font-mono">
                     <button
                       type="button"
                       aria-label="Decrease quantity"
                       onClick={() => updateQuantity(item.garment.id, item.selectedSize, item.quantity - 1)}
-                      className="w-7 h-full flex items-center justify-center text-warm-black hover:text-clay-red text-sm font-bold"
+                      className="w-7 h-full flex items-center justify-center text-[#2C241E] hover:text-[#993333] text-sm font-bold"
                     >
                       -
                     </button>
-                    <span className="w-8 text-center text-xs font-bold text-indigo-navy">
+                    <span className="w-8 text-center text-xs font-bold text-[#2C241E]">
                       {item.quantity}
                     </span>
                     <button
                       type="button"
                       aria-label="Increase quantity"
                       onClick={() => updateQuantity(item.garment.id, item.selectedSize, item.quantity + 1)}
-                      className="w-7 h-full flex items-center justify-center text-warm-black hover:text-clay-red text-sm font-bold"
+                      className="w-7 h-full flex items-center justify-center text-[#2C241E] hover:text-[#993333] text-sm font-bold"
                     >
                       +
                     </button>
                   </div>
 
-                  {/* Remove Button matching Figma 7:120 */}
+                  {/* Remove Button */}
                   <button
                     type="button"
                     onClick={() => removeItem(item.garment.id, item.selectedSize)}
-                    className="font-mono text-[11px] text-clay-red hover:underline tracking-wider uppercase font-semibold"
+                    className="font-mono text-[11px] text-[#993333] hover:text-[#1C2A39] hover:underline tracking-wider uppercase font-semibold"
                   >
                     REMOVE ×
                   </button>
@@ -124,12 +134,12 @@ export const ShoppingBagDrawer: React.FC = () => {
             ))}
           </div>
 
-          {/* Governance Notice matching Figma 7:121 */}
-          <div className="bg-[#E3DDD5]/50 border border-neutral-300 p-4 space-y-1.5">
-            <span className="font-mono text-[10px] text-clay-red font-bold uppercase tracking-wider block">
+          {/* Governance Notice (Card B Warm Linen Box) */}
+          <div className="bg-[#E3DDD5] border-l-2 border-l-[#993333] p-4 space-y-1.5 text-[#2C241E]">
+            <span className="font-mono text-[10px] text-[#993333] font-bold uppercase tracking-wider block">
               PREVIEW STATUS
             </span>
-            <p className="font-sans text-[11px] text-warm-black/80 leading-relaxed">
+            <p className="font-sans text-[11px] text-[#2C241E] leading-relaxed">
               Your selections are stored in this browser preview. The current build does not send an inquiry to Mittka. Product, size, material, and price details are unconfirmed.
             </p>
           </div>

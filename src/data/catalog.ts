@@ -17,6 +17,7 @@ export const GARMENT_CATALOG: Garment[] = [
     price: null,
     formattedPrice: 'Price awaiting confirmation',
     status: 'DETAILS AWAITING MITTKA CONFIRMATION',
+    verificationStatus: 'AWAITING_CONFIRMATION',
     availableSizes: ['38', '40', '42'],
     customQueueSizes: ['44'],
     description: 'Constructed from heavyweight 380 GSM handspun Bengal cotton. The cloth undergoes 14 successive cold-water immersions in natural indigo fermentation vats to achieve deep mineral depth.',
@@ -40,7 +41,7 @@ export const GARMENT_CATALOG: Garment[] = [
     pricing: {
       valuation: null,
       display: 'Price awaiting confirmation',
-      state: 'CONFIRMED'
+      state: 'AWAITING_CONFIRMATION'
     },
     image: '/assets/garments/indigo-slub-suit.png',
     detailImage: '/assets/garments/navy-suit-detail.png',
@@ -67,6 +68,7 @@ export const GARMENT_CATALOG: Garment[] = [
     price: null,
     formattedPrice: 'Price awaiting confirmation',
     status: 'DETAILS AWAITING MITTKA CONFIRMATION',
+    verificationStatus: 'AWAITING_CONFIRMATION',
     availableSizes: ['38', '40'],
     customQueueSizes: ['42', '44'],
     description: 'Woven from hand-reeled Mulberry Matka silk cocoons, preserving the organic texture and raw slub of the filament. Tailored with a clean architectural Mandarin collar and discreet concealed placket.',
@@ -90,7 +92,7 @@ export const GARMENT_CATALOG: Garment[] = [
     pricing: {
       valuation: null,
       display: 'Price awaiting confirmation',
-      state: 'CONFIRMED'
+      state: 'AWAITING_CONFIRMATION'
     },
     image: '/assets/garments/red-matka-silk-suit.png',
     detailImage: '/assets/garments/crimson-silk-texture.png',
@@ -117,6 +119,7 @@ export const GARMENT_CATALOG: Garment[] = [
     price: null,
     formattedPrice: 'Price awaiting confirmation',
     status: 'DETAILS AWAITING MITTKA CONFIRMATION',
+    verificationStatus: 'AWAITING_CONFIRMATION',
     availableSizes: ['30', '32', '34', '36'],
     customQueueSizes: ['38'],
     description: 'A high-waisted, wide-leg trouser cut from dense pit-loom cotton twill. Colored with an ancestral iron gall tannin vat, producing a matte charcoal with mineral undertones.',
@@ -140,7 +143,7 @@ export const GARMENT_CATALOG: Garment[] = [
     pricing: {
       valuation: null,
       display: 'Price awaiting confirmation',
-      state: 'CONFIRMED'
+      state: 'AWAITING_CONFIRMATION'
     },
     image: '/assets/garments/burgundy-tailored-suit.png',
     detailImage: '/assets/materials/red-draped-fabric.png',
@@ -165,6 +168,7 @@ export const GARMENT_CATALOG: Garment[] = [
     price: null,
     formattedPrice: 'Price awaiting confirmation',
     status: 'DETAILS AWAITING MITTKA CONFIRMATION',
+    verificationStatus: 'AWAITING_CONFIRMATION',
     availableSizes: ['38', '40', '42'],
     customQueueSizes: ['44'],
     description: 'Featherlight handspun 60s count khadi shirt, tailored with a clean upright collar and unadorned architectural sleeve hems. Hand-washed in seasonal river waters to soften the fiber.',
@@ -188,7 +192,7 @@ export const GARMENT_CATALOG: Garment[] = [
     pricing: {
       valuation: null,
       display: 'Price awaiting confirmation',
-      state: 'CONFIRMED'
+      state: 'AWAITING_CONFIRMATION'
     },
     image: '/assets/garments/mandarin-collar-shirt.png',
     modelImage: '/assets/models/indigo-woven-dress.png',
@@ -213,6 +217,7 @@ export const GARMENT_CATALOG: Garment[] = [
     price: null,
     formattedPrice: 'Price awaiting confirmation',
     status: 'DETAILS AWAITING MITTKA CONFIRMATION',
+    verificationStatus: 'AWAITING_CONFIRMATION',
     availableSizes: ['40', '42'],
     customQueueSizes: ['44'],
     description: 'A monumental winter overcoat handwoven from heavy slub cotton twill with contrast rust-tinted edge selvages. Cut with an unlined kimono silhouette that moves with unhurried dignity.',
@@ -236,7 +241,7 @@ export const GARMENT_CATALOG: Garment[] = [
     pricing: {
       valuation: null,
       display: 'Price awaiting confirmation',
-      state: 'CONFIRMED'
+      state: 'AWAITING_CONFIRMATION'
     },
     image: '/assets/garments/navy-tweed-suit.png',
     detailImage: '/assets/garments/navy-suit-detail.png',

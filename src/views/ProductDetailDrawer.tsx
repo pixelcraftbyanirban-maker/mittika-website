@@ -180,7 +180,7 @@ export const ProductDetailDrawer: React.FC = () => {
 
         {/* Photography & Motion Showcase */}
         <div className="space-y-3">
-          <div className="relative aspect-[3/4] bg-neutral-100 border border-neutral-300 overflow-hidden">
+          <div className="relative aspect-[2/3] bg-[#E3DDD5]/65 border border-[#E3DDD5] p-2 overflow-hidden flex items-center justify-center">
             {activeImageKey === 'motion' ? (
               <AmbientVideo
                 src={VIDEO_CATALOG.garmentApproach.canonicalPath}
@@ -196,7 +196,9 @@ export const ProductDetailDrawer: React.FC = () => {
               <img
                 src={currentImageSrc}
                 alt={`Unconfirmed working catalog image, ${activeImageKey} view`}
-                className="w-full h-full object-cover object-center transition-all duration-300"
+                className={`w-full h-full ${
+                  activeImageKey === 'detail' ? 'object-cover' : 'object-contain'
+                } object-center transition-all duration-300`}
               />
             )}
             <div className="absolute top-3 left-3 z-10 pointer-events-none">
@@ -206,7 +208,7 @@ export const ProductDetailDrawer: React.FC = () => {
             </div>
             {activeImageKey === 'motion' && (
               <div className="absolute bottom-3 left-3 right-3 z-10 pointer-events-none">
-                <span className="font-mono text-[9px] uppercase tracking-wider text-ochre font-bold bg-warm-black/80 px-2 py-1 border border-ochre/30 block text-center">
+                <span className="font-mono text-[9px] uppercase tracking-wider text-[#FAFAFA] font-bold bg-[#1C2A39] px-2.5 py-1 border-l-2 border-[#993333] block text-center">
                   ● CHAPTER 05 · THE GARMENT IN SPACE · ARCHITECTURAL SCALE SHIFT
                 </span>
               </div>
@@ -214,7 +216,7 @@ export const ProductDetailDrawer: React.FC = () => {
           </div>
 
           {/* Perspective Selector Buttons (Primary, Detail, Model, Motion) */}
-          <div role="group" aria-label="Size option" className="grid grid-cols-4 gap-2">
+          <div role="group" aria-label="Perspective options" className="grid grid-cols-4 gap-2">
             {(['primary', 'detail', 'model'] as const).map((key) => {
               if (!activeGarment.images[key]) return null;
               const isSelected = activeImageKey === key;
@@ -235,7 +237,9 @@ export const ProductDetailDrawer: React.FC = () => {
                   <img
                     src={activeGarment.images[key]}
                     alt={`Unconfirmed working catalog image, ${key} view`}
-                    className="w-full h-full object-cover"
+                    className={`w-full h-full ${
+                      key === 'detail' ? 'object-cover' : 'object-contain p-0.5'
+                    } object-center`}
                   />
                   <span className="absolute bottom-1 left-1 font-mono text-[9px] uppercase bg-paper/90 px-1 text-warm-black font-semibold">
                     {key}
@@ -286,7 +290,7 @@ export const ProductDetailDrawer: React.FC = () => {
           <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-warm-black/80 block">
             SIZE OPTION (UNCONFIRMED):
           </span>
-          <div className="grid grid-cols-4 gap-2">
+          <div role="group" aria-label="Garment size selection" className="grid grid-cols-4 gap-2">
             {['38', '40', '42', '44'].map((size) => {
               const isSelected = selectedSize === size;
               return (

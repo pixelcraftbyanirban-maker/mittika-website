@@ -39,7 +39,7 @@ export const VIDEO_CATALOG: Record<string, VideoMetadata> = {
     title: 'Camera Moving Through Fashion Gallery (Vista Mode)',
     canonicalPath: '/assets/videos/gallery-corridor-traversal.mp4',
     originalPath: '/assets/videos/Camera_moving_through_fashion_ga…_3d7f297f_1080p.mp4',
-    poster: '/assets/architecture/colonnade-gallery.png',
+    poster: '/assets/architecture/wide-gallery.png',
     screen: 'ENV-02',
     intendedRole: 'Active Vista mode traversal in Central Fashion Gallery',
   },

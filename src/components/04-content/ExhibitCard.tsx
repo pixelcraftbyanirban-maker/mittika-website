@@ -30,51 +30,51 @@ export const ExhibitCard: React.FC<ExhibitCardProps> = ({
     return (
       <article
         onClick={handleInspect}
-        className={`group bg-paper border border-neutral-300 hover:border-indigo-navy transition-all duration-200 cursor-pointer p-6 flex flex-col md:flex-row gap-8 rounded-none ${className}`}
+        className={`group bg-[#FAFAFA] border border-[#E3DDD5] border-t-2 border-t-[#993333] transition-colors duration-200 cursor-pointer p-6 flex flex-col md:flex-row gap-8 rounded-none text-[#2C241E] ${className}`}
       >
-        <div className="relative w-full md:w-2/5 aspect-[3/4] bg-neutral-100 overflow-hidden">
+        <div className="relative w-full md:w-2/5 aspect-[2/3] bg-[#E3DDD5]/65 border border-[#E3DDD5] p-2 sm:p-3 overflow-hidden flex items-center justify-center">
           <img
             src={garment.images.primary}
             alt="Unconfirmed working catalog image; product match awaiting confirmation"
-            className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+            className="w-full h-full object-contain object-center group-hover:scale-[1.02] transition-transform duration-700 ease-out"
             loading="lazy"
           />
-          <div className="absolute top-3 left-3 bg-indigo-navy text-paper font-mono text-[10px] font-bold px-2 py-0.5">
+          <div className="absolute top-3 left-3 bg-[#FAFAFA]/[0.86] backdrop-blur-[10px] text-[#2C241E] font-mono text-[10px] font-bold px-2.5 py-1 border border-[#2C241E]/15 border-l-2 border-l-[#993333]">
             WORKING ENTRY · DETAILS UNCONFIRMED
           </div>
         </div>
 
         <div className="flex-1 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between font-mono text-xs text-neutral-500 mb-2">
+            <div className="flex items-center justify-between font-mono text-xs text-[#2C241E]/80 mb-2">
               <span>{garment.accessionNumber}</span>
-              <span className="text-clay-red">{garment.status}</span>
+              <span className="text-[#993333] font-bold">{garment.status}</span>
             </div>
-            <h3 className="font-serif text-2xl md:text-3xl font-bold text-warm-black mb-3 group-hover:text-indigo-navy transition-colors">
+            <h3 className="font-serif text-2xl md:text-3xl font-bold text-[#2C241E] mb-3 transition-colors">
               {garment.title}
             </h3>
-            <p className="font-sans text-sm text-warm-black/80 line-clamp-3 mb-4 leading-relaxed">
+            <p className="font-sans text-sm text-[#2C241E]/85 line-clamp-3 mb-4 leading-relaxed">
               Product description awaiting confirmation from Mittka.
             </p>
             <div className="flex flex-wrap gap-2 mb-6">
-              <span className="bg-linen/60 text-warm-black font-mono text-[10px] px-2 py-0.5 border border-neutral-300">
+              <span className="bg-[#E3DDD5] border-l-2 border-l-[#993333] text-[#2C241E] font-mono text-[10px] font-bold px-2 py-0.5">
                 MATERIAL DETAILS UNCONFIRMED
               </span>
-              <span className="bg-paper text-warm-black font-mono text-[10px] px-2 py-0.5 border border-neutral-300">
+              <span className="bg-[#E3DDD5] text-[#2C241E] font-mono text-[10px] font-bold px-2 py-0.5">
                 PRODUCTION DETAILS UNCONFIRMED
               </span>
-              <span className="bg-clay-red/10 text-clay-red font-mono text-[10px] px-2 py-0.5 border border-clay-red/30">
+              <span className="bg-[#E3DDD5] text-[#2C241E] font-mono text-[10px] font-bold px-2 py-0.5">
                 AVAILABILITY UNCONFIRMED
               </span>
             </div>
           </div>
 
-          <div className="pt-4 border-t border-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="pt-4 border-t border-[#E3DDD5] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <span className="block font-mono text-[10px] text-neutral-500 uppercase tracking-widest">
+              <span className="block font-mono text-[10px] text-[#2C241E]/75 uppercase tracking-widest">
                 Price status
               </span>
-              <span className="font-mono text-base font-bold text-warm-black tracking-tight">
+              <span className="font-mono text-base font-bold text-[#993333] tracking-tight">
                 {garment.pricing.display}
               </span>
             </div>
@@ -82,7 +82,7 @@ export const ExhibitCard: React.FC<ExhibitCardProps> = ({
               <button
                 type="button"
                 onClick={handleInspect}
-                className="h-[36px] px-4 bg-paper border border-neutral-300 hover:border-indigo-navy font-mono font-bold text-[10px] uppercase tracking-wider text-warm-black rounded-none"
+                className="h-[36px] px-4 bg-[#FAFAFA] border border-[#1C2A39]/30 hover:border-[#993333] font-mono font-bold text-[10px] uppercase tracking-wider text-[#2C241E] rounded-none transition-colors"
               >
                 QUICK VIEW ⊕
               </button>
@@ -90,7 +90,7 @@ export const ExhibitCard: React.FC<ExhibitCardProps> = ({
                 type="button"
                 disabled={isSubmitting}
                 onClick={handleQuickAdd}
-                className="h-[36px] px-4 bg-indigo-navy hover:bg-clay-red text-paper font-mono font-bold text-[10px] uppercase tracking-wider rounded-none"
+                className="h-[36px] px-4 bg-[#1C2A39] hover:bg-[#993333] text-[#FAFAFA] font-mono font-bold text-[10px] uppercase tracking-wider rounded-none transition-colors"
               >
                 + ADD TO BAG
               </button>
@@ -101,64 +101,55 @@ export const ExhibitCard: React.FC<ExhibitCardProps> = ({
     );
   }
 
-  {/* Exact Figma Lookbook Card (Figma 5:98) */}
+  {/* Lookbook Card */}
   return (
     <article
       onClick={handleInspect}
-      className={`group bg-paper border border-neutral-300 hover:border-indigo-navy transition-all duration-200 cursor-pointer p-6 flex flex-col gap-4 rounded-none ${className}`}
+      className={`group bg-[#FAFAFA] border border-[#E3DDD5] border-t-2 border-t-[#993333] transition-colors duration-200 cursor-pointer p-5 sm:p-6 flex flex-col justify-between gap-4 rounded-none text-[#2C241E] ${className}`}
     >
-      {/* Upper Framed Canvas Box (Figma 5:99) */}
-      <div className="relative w-full aspect-[4/3] bg-linen/60 border border-neutral-300 p-4 flex flex-col justify-between overflow-hidden">
-        <img
-          src={garment.images.primary}
-          alt="Unconfirmed working catalog image; product match awaiting confirmation"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-85 group-hover:scale-105 transition-transform duration-700 ease-out"
-          loading="lazy"
-        />
-        <div className="absolute inset-0 bg-warm-black/20 pointer-events-none" />
+        <div className="relative w-full aspect-[3/4] bg-[#E3DDD5]/65 border border-[#E3DDD5] p-2 sm:p-3 flex items-center justify-center overflow-hidden">
+          <img
+            src={garment.images.primary}
+            alt="Unconfirmed working catalog image; product match awaiting confirmation"
+            className="w-full h-full object-contain object-center group-hover:scale-[1.02] transition-transform duration-700 ease-out"
+            loading="lazy"
+          />
 
-        <div className="relative z-10">
-          <span className="font-mono font-bold text-[11px] text-clay-red uppercase">
-            WORKING ENTRY · UNCONFIRMED
-          </span>
+          <div className="absolute top-2.5 left-2.5 z-10 bg-[#FAFAFA]/[0.86] backdrop-blur-[10px] px-2.5 py-1 border border-[#2C241E]/15 border-l-2 border-l-[#993333]">
+            <span className="font-mono font-bold text-[10px] text-[#2C241E] uppercase tracking-wider">
+              WORKING ENTRY · UNCONFIRMED
+            </span>
+          </div>
         </div>
 
-        <div className="relative z-10 text-center px-2">
-          <p className="font-serif font-medium text-lg text-paper drop-shadow truncate">
+      {/* Card Details */}
+      <div className="space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="font-serif font-bold text-[19px] text-[#2C241E] leading-snug truncate">
             {garment.title}
-          </p>
-        </div>
-
-        <div className="relative z-10 self-start">
+          </h3>
           <button
             type="button"
             onClick={handleInspect}
-            className="h-[32px] px-3 bg-indigo-navy hover:bg-clay-red text-paper font-mono font-bold text-[10px] uppercase tracking-wider rounded-none flex items-center justify-center shadow"
+            className="h-[32px] px-3 bg-[#E3DDD5] hover:bg-[#993333] text-[#2C241E] hover:text-[#FAFAFA] font-mono font-bold text-[10px] uppercase tracking-wider rounded-none flex items-center justify-center shrink-0 transition-colors"
           >
             QUICK VIEW ⊕
           </button>
         </div>
-      </div>
-
-      {/* Card Details (Figma 5:104) */}
-      <div className="space-y-1">
-        <h3 className="font-serif font-bold text-[20px] text-warm-black leading-snug truncate group-hover:text-indigo-navy transition-colors">
-          {garment.title}
-        </h3>
-        <p className="font-sans text-[13px] text-warm-black/70 truncate">
+        <p className="font-sans text-[13px] text-[#2C241E]/80 truncate">
           Material details awaiting confirmation
         </p>
       </div>
 
-      {/* Bottom Valuation & Add Action (Figma 5:106) */}
-      <div className="pt-2 border-t border-neutral-200 flex items-center justify-between">
-        <span className="font-mono font-bold text-[13px] text-indigo-navy">
+      {/* Bottom Valuation & Add Action */}
+      <div className="pt-2 border-t border-[#E3DDD5] flex items-center justify-between">
+        <span className="font-mono font-bold text-[13px] text-[#993333]">
           {garment.pricing.display}
         </span>
         <button
           type="button"
           onClick={handleQuickAdd}
-          className="h-[40px] px-4 bg-indigo-navy hover:bg-clay-red active:bg-warm-black text-paper font-mono font-bold text-[10px] uppercase tracking-wider transition-colors rounded-none flex items-center justify-center"
+          className="h-[40px] px-4 bg-[#1C2A39] hover:bg-[#993333] text-[#FAFAFA] font-mono font-bold text-[10px] uppercase tracking-wider transition-colors rounded-none flex items-center justify-center"
         >
           + ADD TO BAG
         </button>

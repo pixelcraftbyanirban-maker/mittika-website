@@ -26,7 +26,7 @@ export const MobileBottomDock: React.FC = () => {
   return (
     <nav
       aria-label="Mobile Navigation Dock"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-paper/98 backdrop-blur-md border-t border-neutral-300 h-[56px] px-5 flex items-center justify-between pb-safe"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FAFAFA] border-t border-[#2C241E]/20 h-[56px] px-5 flex items-center justify-between pb-safe"
     >
       {/* Wayfinder Trigger (Figma 9:36) */}
       <div className="relative">

@@ -15,17 +15,17 @@ export const FeedbackNotice: React.FC<FeedbackNoticeProps> = ({
   className = '',
 }) => {
   const variantStyles = {
-    advisory: 'bg-linen/60 border-indigo-navy text-warm-black',
-    warning: 'bg-ochre/10 border-ochre text-warm-black',
-    error: 'bg-clay-red/10 border-clay-red text-warm-black',
-    receipt: 'bg-paper border-clay-red text-warm-black',
+    advisory: 'bg-[#E3DDD5] border-[#993333] text-[#2C241E]',
+    warning: 'bg-[#E8A365]/25 border-[#993333] text-[#2C241E]',
+    error: 'bg-[#993333]/15 border-[#993333] text-[#2C241E]',
+    receipt: 'bg-[#FAFAFA] border-[#993333] text-[#2C241E]',
   }[variant];
 
   const iconVariants = {
-    advisory: <Icons.Info className="w-4 h-4 text-indigo-navy flex-shrink-0 mt-0.5" />,
-    warning: <Icons.Info className="w-4 h-4 text-ochre flex-shrink-0 mt-0.5" />,
-    error: <Icons.Info className="w-4 h-4 text-clay-red flex-shrink-0 mt-0.5" />,
-    receipt: <Icons.Check className="w-4 h-4 text-clay-red flex-shrink-0 mt-0.5" />,
+    advisory: <Icons.Info className="w-4 h-4 text-[#993333] flex-shrink-0 mt-0.5" />,
+    warning: <Icons.Info className="w-4 h-4 text-[#993333] flex-shrink-0 mt-0.5" />,
+    error: <Icons.Info className="w-4 h-4 text-[#993333] flex-shrink-0 mt-0.5" />,
+    receipt: <Icons.Check className="w-4 h-4 text-[#993333] flex-shrink-0 mt-0.5" />,
   }[variant];
 
   return (
@@ -41,7 +41,7 @@ export const FeedbackNotice: React.FC<FeedbackNoticeProps> = ({
             {title}
           </h4>
         )}
-        <div className="font-sans text-xs leading-relaxed text-warm-black/90">
+        <div className="font-sans text-xs leading-relaxed text-[#2C241E]">
           {children}
         </div>
       </div>

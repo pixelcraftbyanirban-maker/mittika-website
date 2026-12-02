@@ -69,23 +69,22 @@ export const CentralFashionGalleryView: React.FC = () => {
       : null;
 
   return (
-    <div className="relative min-h-[calc(100vh-72px)] bg-linen text-warm-black flex flex-col justify-between overflow-hidden">
-      {/* VISTA MODE: Architectural Colonnade Space (Figma 3:25) */}
+    <div className="relative min-h-[calc(100vh-72px)] bg-[#CAB29A] text-[#2C241E] flex flex-col justify-between overflow-hidden">
+      {/* VISTA MODE: Architectural Colonnade Space */}
       {galleryViewMode === 'VISTA' && (
         <div className="relative flex-1 flex items-center justify-center py-6 sm:py-10 px-4">
-          {/* Static Architectural Colonnade Backdrop by Default */}
-          <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-35 z-0" aria-hidden="true">
+          {/* Static Architectural Colonnade Backdrop (clean photography over #CAB29A fallback) */}
+          <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-40 z-0" aria-hidden="true">
             <img
               src="/assets/architecture/wide-gallery.png"
               alt=""
               className="w-full h-full object-cover filter brightness-[0.98] contrast-[1.02]"
             />
-            <div className="absolute inset-0 bg-linen/55 mix-blend-multiply pointer-events-none" />
           </div>
 
           {/* User-Triggered Spatial Motion Backdrop (Active only when user explicitly explores) */}
           {activeGalleryVideo && (
-            <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-35 z-0" aria-hidden="true">
+            <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-45 z-0" aria-hidden="true">
               <AmbientVideo
                 key={activeGalleryVideo.canonicalPath}
                 src={activeGalleryVideo.canonicalPath}
@@ -106,49 +105,48 @@ export const CentralFashionGalleryView: React.FC = () => {
                     : 'Chapter 03: The Collection Corridor Architectural Traversal'
                 }
               />
-              <div className="absolute inset-0 bg-linen/50 mix-blend-multiply pointer-events-none" />
             </div>
           )}
 
-          {/* Architectural Colonnade Pier A (Left) - Desktop Only (Figma 3:38) */}
+          {/* Architectural Colonnade Pier A (Left) - Desktop Only */}
           <div
-            className="hidden xl:block absolute left-[60px] top-[40px] bottom-[100px] w-[120px] bg-linen/60 border border-neutral-300 pointer-events-none z-10"
+            className="hidden xl:block absolute left-[60px] top-[40px] bottom-[100px] w-[120px] border border-[#2C241E]/15 pointer-events-none z-10"
             aria-hidden="true"
           />
 
-          {/* Architectural Colonnade Pier B (Right) - Desktop Only (Figma 3:39) */}
+          {/* Architectural Colonnade Pier B (Right) - Desktop Only */}
           <div
-            className="hidden xl:block absolute right-[60px] top-[40px] bottom-[100px] w-[120px] bg-linen/60 border border-neutral-300 pointer-events-none z-10"
+            className="hidden xl:block absolute right-[60px] top-[40px] bottom-[100px] w-[120px] border border-[#2C241E]/15 pointer-events-none z-10"
             aria-hidden="true"
           />
 
-          {/* Desktop Monumental Limestone Plinth Card (Figma 3:40) */}
-          <div className="hidden md:flex flex-col justify-between w-full max-w-[540px] bg-paper border border-neutral-300 p-8 rounded-none z-10">
-            {/* Top Meta Row (Figma 3:41) */}
-            <div className="flex items-center justify-between font-mono text-[11px] pb-4">
-              <span className="font-bold text-clay-red uppercase tracking-wider">
+          {/* Desktop Monumental Plinth Card (Card A Paper + Clay Accent) */}
+          <div className="hidden md:flex flex-col justify-between w-full max-w-[540px] bg-[#FAFAFA] border border-[#E3DDD5] border-t-2 border-t-[#993333] p-8 rounded-none z-10 text-[#2C241E]">
+            {/* Top Meta Row */}
+            <div className="flex items-center justify-between font-mono text-[11px] pb-4 border-b border-[#E3DDD5]">
+              <span className="font-bold text-[#993333] uppercase tracking-wider">
                 WORKING ENTRY 0{activePlinthIndex + 1} OF 0{GARMENT_CATALOG.length}
               </span>
               <div className="flex items-center gap-2">
-                <span className="text-warm-black/55 uppercase tracking-wider">
+                <span className="text-[#2C241E]/80 uppercase tracking-wider">
                   WORKING CATALOG ENTRY · DETAILS UNCONFIRMED
                 </span>
-                <span className="text-neutral-300">|</span>
+                <span className="text-[#2C241E]/30">|</span>
                 {spatialExperienceMode === 'none' ? (
                   <div className="flex items-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => setSpatialExperienceMode('exploration')}
-                      className="font-mono text-[9px] uppercase tracking-wider text-indigo-navy hover:text-clay-red transition-colors underline font-bold"
+                      className="font-mono text-[9px] uppercase tracking-wider text-[#1C2A39] hover:text-[#993333] transition-colors underline font-bold"
                       title="Activate Chapter 04: The Gallery Vista Colonnade Contemplation"
                     >
                       ▷ CH 04 VISTA
                     </button>
-                    <span className="text-neutral-300">·</span>
+                    <span className="text-[#2C241E]/30">·</span>
                     <button
                       type="button"
                       onClick={() => setSpatialExperienceMode('traversal')}
-                      className="font-mono text-[9px] uppercase tracking-wider text-warm-black/70 hover:text-indigo-navy transition-colors underline font-medium"
+                      className="font-mono text-[9px] uppercase tracking-wider text-[#2C241E]/80 hover:text-[#993333] transition-colors underline font-medium"
                       title="Activate Chapter 03: The Collection Corridor Traversal"
                     >
                       ▷ CH 03 CORRIDOR
@@ -156,14 +154,15 @@ export const CentralFashionGalleryView: React.FC = () => {
                   </div>
                 ) : (
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[9px] text-ochre font-bold uppercase tracking-wider">
-                      {spatialExperienceMode === 'exploration' ? '● CH 04: VISTA' : '● CH 03: CORRIDOR'}
+                    <span className="font-mono text-[9px] text-[#993333] font-bold uppercase tracking-wider inline-flex items-center gap-1">
+                      <span className="w-1.5 h-1.5 bg-[#E8A365] inline-block" aria-hidden="true" />
+                      {spatialExperienceMode === 'exploration' ? 'CH 04: VISTA' : 'CH 03: CORRIDOR'}
                     </span>
-                    <span className="text-neutral-300">·</span>
+                    <span className="text-[#2C241E]/30">·</span>
                     <button
                       type="button"
                       onClick={() => setSpatialExperienceMode('none')}
-                      className="font-mono text-[9px] uppercase tracking-wider text-clay-red hover:text-warm-black transition-colors underline font-bold"
+                      className="font-mono text-[9px] uppercase tracking-wider text-[#1C2A39] hover:text-[#993333] transition-colors underline font-bold"
                       title="Return to static plinth inspection"
                     >
                       ✕ RETURN
@@ -173,36 +172,36 @@ export const CentralFashionGalleryView: React.FC = () => {
               </div>
             </div>
 
-            {/* Sculptural Garment Canvas (Figma 3:44) */}
-            <div className="relative w-full h-[260px] bg-linen/50 border border-neutral-300 flex flex-col items-center justify-center p-4 overflow-hidden group">
+            {/* Sculptural Garment Canvas — Uncropped Object-Contain Proportions */}
+            <div className="relative w-full h-[320px] bg-[#E3DDD5]/65 border border-[#E3DDD5] p-3 mt-4 overflow-hidden flex items-center justify-center group">
               <img
                 src={currentGarment.images.primary}
                 alt="Unconfirmed working catalog image; product match awaiting Mittka confirmation"
-                className="absolute inset-0 w-full h-full object-cover object-center opacity-85 group-hover:scale-105 transition-transform duration-700 ease-out"
+                className="w-full h-full object-contain object-center group-hover:scale-[1.02] transition-transform duration-700 ease-out"
               />
-              <div className="absolute inset-0 bg-warm-black/25 pointer-events-none" />
-
-              <div className="relative z-10 flex flex-col items-center gap-3 text-center px-4">
-                <h3 className="font-serif font-medium text-2xl text-paper">
-                  {currentGarment.title}
-                </h3>
-                <button
-                  type="button"
-                  onClick={handleInspectCurrentGarment}
-                  className="h-[40px] px-5 bg-indigo-navy hover:bg-clay-red active:bg-warm-black text-paper font-mono font-bold text-[11px] uppercase tracking-wider transition-colors border border-indigo-navy hover:border-clay-red rounded-none flex items-center justify-center"
-                >
-                  INSPECT GARMENT ⊕
-                </button>
-              </div>
             </div>
 
-            {/* Bottom Meta Row (Figma 3:48) */}
+            {/* Garment Title & Quick Inspect Strip (Warm Editorial Linen Surface) */}
+            <div className="flex items-center justify-between gap-3 bg-[#E3DDD5]/[0.82] border border-[#2C241E]/15 border-l-2 border-l-[#993333] px-4 py-2.5 mt-3">
+              <h3 className="font-serif font-medium text-lg sm:text-xl text-[#2C241E] truncate">
+                {currentGarment.title}
+              </h3>
+              <button
+                type="button"
+                onClick={handleInspectCurrentGarment}
+                className="h-[34px] px-4 bg-[#993333] hover:bg-[#1C2A39] text-[#FAFAFA] font-mono font-bold text-[10px] uppercase tracking-wider transition-colors rounded-none flex items-center justify-center shrink-0"
+              >
+                INSPECT ⊕
+              </button>
+            </div>
+
+            {/* Bottom Meta Row */}
             <div className="flex items-center justify-between pt-5">
               <div className="flex flex-col gap-1">
-                <p className="font-sans font-medium text-[13px] text-warm-black">
+                <p className="font-sans font-medium text-[13px] text-[#2C241E]">
                   Material details awaiting confirmation
                 </p>
-                <p className="font-mono text-[11px] text-warm-black/60 tracking-tight">
+                <p className="font-mono text-[11px] text-[#993333] font-bold tracking-tight">
                   {currentGarment.formattedPrice} · WORKING CATALOG
                 </p>
               </div>
@@ -210,18 +209,18 @@ export const CentralFashionGalleryView: React.FC = () => {
               <button
                 type="button"
                 onClick={handleInspectCurrentGarment}
-                className="h-[36px] px-4 bg-linen/50 border border-indigo-navy hover:bg-indigo-navy hover:text-paper text-indigo-navy font-mono font-bold text-[10px] uppercase tracking-wider transition-colors rounded-none flex items-center justify-center"
+                className="h-[36px] px-4 bg-[#1C2A39] hover:bg-[#993333] text-[#FAFAFA] font-mono font-bold text-[10px] uppercase tracking-wider transition-colors rounded-none flex items-center justify-center"
               >
                 DETAILS →
               </button>
             </div>
           </div>
 
-          {/* Mobile Garment Plinth Card (Figma 9:16 / 9:23) */}
-          <div className="relative z-10 md:hidden w-full max-w-[360px] bg-paper border border-neutral-300 p-5 flex flex-col gap-3.5 rounded-none">
-            {/* Top Row: EXHIBIT 01 OF 05 | Interactive Spatial Explore */}
+          {/* Mobile Garment Plinth Card (Card A Paper + Clay Accent) */}
+          <div className="relative z-10 md:hidden w-full max-w-[360px] bg-[#FAFAFA] border border-[#E3DDD5] border-t-2 border-t-[#993333] p-5 flex flex-col gap-3.5 rounded-none text-[#2C241E]">
+            {/* Top Row */}
             <div className="flex items-center justify-between font-mono text-[10px]">
-              <span className="font-bold text-clay-red uppercase tracking-wider">
+              <span className="font-bold text-[#993333] uppercase tracking-wider">
                 WORKING ENTRY 0{activePlinthIndex + 1} OF 0{GARMENT_CATALOG.length}
               </span>
               <div className="flex items-center gap-1.5">
@@ -230,16 +229,16 @@ export const CentralFashionGalleryView: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setSpatialExperienceMode('exploration')}
-                      className="font-mono text-[9px] text-indigo-navy font-bold uppercase tracking-wider underline"
+                      className="font-mono text-[9px] text-[#1C2A39] font-bold uppercase tracking-wider underline"
                       title="Chapter 04 Vista"
                     >
                       ▷ CH 04
                     </button>
-                    <span className="text-neutral-300">·</span>
+                    <span className="text-[#2C241E]/30">·</span>
                     <button
                       type="button"
                       onClick={() => setSpatialExperienceMode('traversal')}
-                      className="font-mono text-[9px] text-warm-black/70 font-medium uppercase tracking-wider underline"
+                      className="font-mono text-[9px] text-[#2C241E]/80 font-medium uppercase tracking-wider underline"
                       title="Chapter 03 Corridor"
                     >
                       ▷ CH 03
@@ -247,13 +246,14 @@ export const CentralFashionGalleryView: React.FC = () => {
                   </div>
                 ) : (
                   <div className="flex items-center gap-1.5">
-                    <span className="font-mono text-[8px] text-ochre font-bold uppercase tracking-wider">
-                      {spatialExperienceMode === 'exploration' ? '● CH 04' : '● CH 03'}
+                    <span className="font-mono text-[8px] text-[#993333] font-bold uppercase tracking-wider inline-flex items-center gap-1">
+                      <span className="w-1.5 h-1.5 bg-[#E8A365] inline-block" aria-hidden="true" />
+                      {spatialExperienceMode === 'exploration' ? 'CH 04' : 'CH 03'}
                     </span>
                     <button
                       type="button"
                       onClick={() => setSpatialExperienceMode('none')}
-                      className="font-mono text-[9px] text-clay-red font-bold uppercase tracking-wider underline"
+                      className="font-mono text-[9px] text-[#1C2A39] font-bold uppercase tracking-wider underline"
                     >
                       ✕ RETURN
                     </button>
@@ -262,38 +262,37 @@ export const CentralFashionGalleryView: React.FC = () => {
               </div>
             </div>
 
-            {/* Canvas */}
-            <div className="relative w-full h-[210px] bg-linen/60 border border-neutral-300 flex flex-col items-center justify-center p-3 overflow-hidden">
+            {/* Mobile Uncropped Garment Canvas */}
+            <div className="relative w-full h-[260px] bg-[#E3DDD5]/65 border border-[#E3DDD5] p-2.5 overflow-hidden flex items-center justify-center">
               <img
                 src={currentGarment.images.primary}
                 alt="Unconfirmed working catalog image; product match awaiting Mittka confirmation"
-                className="absolute inset-0 w-full h-full object-cover object-center opacity-85"
+                className="w-full h-full object-contain object-center"
               />
-              <div className="absolute inset-0 bg-warm-black/30 pointer-events-none" />
+            </div>
 
-              <div className="relative z-10 flex flex-col items-center gap-2.5 text-center">
-                <h3 className="font-serif font-bold text-xl text-paper drop-shadow">
-                  {currentGarment.title}
-                </h3>
-                <button
-                  type="button"
-                  onClick={handleInspectCurrentGarment}
-                  className="h-[40px] px-4 bg-indigo-navy text-paper font-mono font-bold text-[10px] uppercase tracking-wider border border-indigo-navy rounded-none flex items-center justify-center"
-                >
-                  INSPECT GARMENT ⊕
-                </button>
-              </div>
+            <div className="flex items-center justify-between gap-2 bg-[#E3DDD5]/[0.82] border border-[#2C241E]/15 border-l-2 border-l-[#993333] px-3 py-2">
+              <h3 className="font-serif font-bold text-base text-[#2C241E] truncate">
+                {currentGarment.title}
+              </h3>
+              <button
+                type="button"
+                onClick={handleInspectCurrentGarment}
+                className="h-[32px] px-3 bg-[#993333] hover:bg-[#1C2A39] text-[#FAFAFA] font-mono font-bold text-[10px] uppercase tracking-wider rounded-none flex items-center justify-center shrink-0"
+              >
+                INSPECT ⊕
+              </button>
             </div>
 
             {/* Bottom Row */}
             <div className="flex items-center justify-between pt-1">
-              <span className="font-mono font-bold text-xs text-indigo-navy">
+              <span className="font-mono font-bold text-xs text-[#993333]">
                 {currentGarment.formattedPrice} · WORKING CATALOG
               </span>
               <button
                 type="button"
                 onClick={handleInspectCurrentGarment}
-                className="h-[40px] px-4 bg-linen/60 border border-indigo-navy text-indigo-navy font-mono font-bold text-[10px] uppercase tracking-wider rounded-none"
+                className="h-[40px] px-4 bg-[#1C2A39] text-[#FAFAFA] font-mono font-bold text-[10px] uppercase tracking-wider rounded-none hover:bg-[#993333]"
               >
                 DETAILS →
               </button>
@@ -322,14 +321,14 @@ export const CentralFashionGalleryView: React.FC = () => {
         </div>
       )}
 
-      {/* Gallery Bottom Control Bar (Figma 3:54) */}
-      <footer className="w-full bg-paper/95 border-t border-neutral-300 h-[56px] px-6 sm:px-12 flex items-center justify-between z-20">
-        {/* Plinth Traversal Controls (Figma 3:55) */}
+      {/* Gallery Bottom Control Bar */}
+      <footer className="w-full bg-[#FAFAFA] border-t border-[#2C241E]/20 h-[56px] px-6 sm:px-12 flex items-center justify-between z-20">
+        {/* Plinth Traversal Controls */}
         <div className="flex items-center gap-3 font-mono text-[11px]">
           <button
             type="button"
             onClick={handlePrevPlinth}
-            className="text-warm-black/60 hover:text-indigo-navy font-normal uppercase tracking-wider transition-colors py-2"
+            className="text-[#2C241E]/75 hover:text-[#993333] font-normal uppercase tracking-wider transition-colors py-2"
           >
             ← PREV PLINTH
           </button>
@@ -342,31 +341,31 @@ export const CentralFashionGalleryView: React.FC = () => {
                 onClick={() => setPlinthIndex(idx)}
                 className={`w-2 h-2 transition-colors ${
                   activePlinthIndex === idx
-                    ? 'bg-indigo-navy ring-1 ring-indigo-navy'
-                    : 'bg-neutral-300 hover:bg-neutral-400'
+                    ? 'bg-[#993333] ring-1 ring-[#993333]'
+                    : 'bg-[#CAB29A] hover:bg-[#993333]/60'
                 }`}
               />
             ))}
           </div>
-          <span className="text-neutral-300">|</span>
+          <span className="text-[#2C241E]/25">|</span>
           <button
             type="button"
             onClick={handleNextPlinth}
-            className="text-indigo-navy hover:text-clay-red font-bold uppercase tracking-wider transition-colors py-2"
+            className="text-[#993333] hover:text-[#2C241E] font-bold uppercase tracking-wider transition-colors py-2"
           >
             NEXT PLINTH →
           </button>
         </div>
 
-        {/* View Switcher Controls (Figma 3:59) */}
+        {/* View Switcher Controls */}
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setGalleryViewMode('VISTA')}
             className={`h-[32px] px-3 font-mono text-[10px] uppercase tracking-wider transition-colors rounded-none border ${
               galleryViewMode === 'VISTA'
-                ? 'bg-indigo-navy text-paper border-indigo-navy font-bold'
-                : 'bg-paper text-warm-black/70 border-neutral-300 hover:border-neutral-400'
+                ? 'bg-[#993333] text-[#FAFAFA] border-[#993333] font-bold'
+                : 'bg-[#FAFAFA] text-[#2C241E] border-[#2C241E]/25 hover:border-[#993333]'
             }`}
           >
             ❖ VISTA
@@ -379,8 +378,8 @@ export const CentralFashionGalleryView: React.FC = () => {
             }}
             className={`h-[32px] px-3 font-mono text-[10px] uppercase tracking-wider transition-colors rounded-none border ${
               galleryViewMode === 'BROADSHEET'
-                ? 'bg-indigo-navy text-paper border-indigo-navy font-bold'
-                : 'bg-paper text-warm-black/70 border-neutral-300 hover:border-neutral-400'
+                ? 'bg-[#993333] text-[#FAFAFA] border-[#993333] font-bold'
+                : 'bg-[#FAFAFA] text-[#2C241E] border-[#2C241E]/25 hover:border-[#993333]'
             }`}
           >
             ▤ BROADSHEET
@@ -393,8 +392,8 @@ export const CentralFashionGalleryView: React.FC = () => {
             }}
             className={`h-[32px] px-3 font-mono text-[10px] uppercase tracking-wider transition-colors rounded-none border ${
               galleryViewMode === 'INDEX'
-                ? 'bg-indigo-navy text-paper border-indigo-navy font-bold'
-                : 'bg-paper text-warm-black/70 border-neutral-300 hover:border-neutral-400'
+                ? 'bg-[#993333] text-[#FAFAFA] border-[#993333] font-bold'
+                : 'bg-[#FAFAFA] text-[#2C241E] border-[#2C241E]/25 hover:border-[#993333]'
             }`}
           >
             ▦ INDEX

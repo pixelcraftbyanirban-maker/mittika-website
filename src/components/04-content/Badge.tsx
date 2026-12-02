@@ -22,7 +22,7 @@ export const Badge: React.FC<BadgeProps> = ({
     neutral: 'bg-neutral-200/80 text-warm-black border-transparent',
     brand: 'bg-indigo-navy text-paper border-indigo-navy',
     clay: 'bg-clay-red/10 text-clay-red border-clay-red/30',
-    ochre: 'bg-ochre/20 text-ochre border-ochre/40', // strictly on dark grounds or with dark text
+    ochre: 'bg-[#E8A365] text-[#2C241E] border-[#E8A365]',
     outline: 'bg-transparent text-warm-black border-neutral-300',
   }[variant];
 

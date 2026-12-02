@@ -28,7 +28,7 @@ const ExperienceRouter: React.FC = () => {
   const { currentDestination } = useNavigation();
 
   return (
-    <div className="min-h-screen flex flex-col bg-linen text-warm-black selection:bg-indigo-navy selection:text-paper pb-16 md:pb-0">
+    <div className="min-h-screen flex flex-col bg-[#CAB29A] text-[#2C241E] selection:bg-[#993333] selection:text-[#FAFAFA] pb-16 md:pb-0">
       {/* Desktop HUD */}
       <PersistentHUD />
 
