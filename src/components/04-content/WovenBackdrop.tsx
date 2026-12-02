@@ -8,7 +8,7 @@ interface WovenBackdropProps {
 }
 
 /**
- * WovenBackdrop — Level 3 & Level 4 fallback ground system for MITTIKA.
+ * WovenBackdrop — Level 3 & Level 4 fallback ground system for MITTKA.
  * Renders the warm linen clay base (#CAB29A) with a subtle, non-distracting
  * Jamdani handloom textile weave overlay behind editorial content when no
  * Level 1 video or Level 2 dedicated photograph is present.

@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 
 /**
- * Standard lifecycle states for a cinematic video in MITTIKĀ.
+ * Standard lifecycle states for a cinematic video in MITTKA.
  *
  * DORMANT  - Element initialized or released; waiting offscreen, waiting for interaction, or dormant.
  * READY    - Video metadata/data loaded; first frame available; ready for activation.
@@ -108,7 +108,7 @@ const DEFAULT_LOAD_TIMEOUT_MS = 5000;
 const DEFAULT_STALL_TIMEOUT_MS = 4500;
 
 /**
- * Unified, production-conscious lifecycle controller for cinematic videos in MITTIKĀ.
+ * Unified, production-conscious lifecycle controller for cinematic videos in MITTKA.
  *
  * Implements the SINGLE-ACTIVE-MOTION-VIDEO POLICY:
  * - Supports both viewport-observed ambient playback and explicitly gated sequential transitions.
@@ -592,7 +592,7 @@ export function useCinematicVideo(options: UseCinematicVideoOptions = {}): UseCi
 
       const isAbort = err instanceof DOMException && err.name === 'AbortError';
       if (!isAbort) {
-        console.warn('[MITTIKĀ CinematicVideo] Video playback prevented or failed:', err);
+        console.warn('[MITTKA CinematicVideo] Video playback prevented or failed:', err);
         setPlayableReady(false);
         updateState('FALLBACK');
         onErrorRef.current?.(err);
@@ -854,7 +854,7 @@ export function useCinematicVideo(options: UseCinematicVideoOptions = {}): UseCi
       clearProgressRaf();
       setLoadingFlag(false);
       setPlayableReady(false);
-      console.warn('[MITTIKĀ CinematicVideo] Video element emitted error event:', e);
+      console.warn('[MITTKA CinematicVideo] Video element emitted error event:', e);
       updateState('FALLBACK');
       onErrorRef.current?.(e);
     },

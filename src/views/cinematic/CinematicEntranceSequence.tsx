@@ -46,7 +46,7 @@ export const ENTRANCE_VIDEO_STAGES: readonly EntranceVideoStageConfig[] = [
     videoSrc: '/assets/videos/spatial-minimalist-traversal.mp4',
     posterSrc: '/assets/architecture/wide-gallery.jpg',
     posterAlt: 'Sunlit architectural gallery with hanging handloom panels and stone plinth',
-    ariaLabel: 'Camera gliding continuously through open doors across the sunlit MITTIKĀ gallery',
+    ariaLabel: 'Camera gliding continuously through open doors across the sunlit MITTKA gallery',
     startTimeSec: 1.05,
     cueTimeSec: 7.45,
     transitionMs: 520,
@@ -186,7 +186,7 @@ export const CinematicEntranceSequence: React.FC<CinematicEntranceSequenceProps>
       // Step 1: Pause settled gallery playback cleanly on its final resting frame
       controllersRef.current.forEach((ctrl) => ctrl?.pause());
 
-      // In reduced-motion or explicit skip, transition calmly over Warm Linen (#E3DDD5) with MITTIKĀ brand
+      // In reduced-motion or explicit skip, transition calmly over Warm Linen (#E3DDD5) with MITTKA brand
       if (immediate || isReducedMotion) {
         setShowVeilBrand(true);
         setStage('HANDOFF_VEIL');
@@ -199,7 +199,7 @@ export const CinematicEntranceSequence: React.FC<CinematicEntranceSequenceProps>
         return;
       }
 
-      // Step 2 -> 3: Gallery imagery settles beneath rising Warm Linen (#E3DDD5), then MITTIKĀ branding appears
+      // Step 2 -> 3: Gallery imagery settles beneath rising Warm Linen (#E3DDD5), then MITTKA branding appears
       setShowVeilBrand(false);
       setStage('HANDOFF_VEIL');
       brandTimerRef.current = setTimeout(() => {
@@ -682,7 +682,7 @@ export const CinematicEntranceSequence: React.FC<CinematicEntranceSequenceProps>
   return (
     <div
       role="region"
-      aria-label="MITTIKĀ Architectural Entrance Sequence"
+      aria-label="MITTKA Architectural Entrance Sequence"
       className={`fixed inset-0 z-50 w-full h-[100dvh] bg-[#CAB29A] text-[#FAFAFA] overflow-hidden select-none transition-opacity duration-[520ms] ease-out ${
         isRevealingWebsite ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
@@ -758,7 +758,7 @@ export const CinematicEntranceSequence: React.FC<CinematicEntranceSequenceProps>
           }`}
         />
 
-        {/* Warm Linen Architectural Surface (#E3DDD5) with Centered MITTIKĀ Branding -> Main Exhibition Reveal */}
+        {/* Warm Linen Architectural Surface (#E3DDD5) with Centered MITTKA Branding -> Main Exhibition Reveal */}
         <div
           data-linen-veil
           aria-hidden={!isHandoffVeil}
@@ -788,7 +788,9 @@ export const CinematicEntranceSequence: React.FC<CinematicEntranceSequenceProps>
         }`}
       >
         <div className="flex items-center gap-2 sm:gap-3">
-          <BrandLogo className="h-6 sm:h-7 w-auto" />
+          <span className="inline-flex items-center border border-[#2C241E]/10 bg-[#FAFAFA] px-2 py-1.5 shadow-sm sm:px-2.5 sm:py-2">
+            <BrandLogo className="h-6 sm:h-7 w-auto" />
+          </span>
           <span className="text-neutral-500 hidden sm:inline" aria-hidden="true">
             |
           </span>
@@ -800,7 +802,7 @@ export const CinematicEntranceSequence: React.FC<CinematicEntranceSequenceProps>
         <button
           type="button"
           onClick={() => beginLinenHandoff(true)}
-          aria-label="Skip entrance sequence and enter the MITTIKĀ website directly"
+          aria-label="Skip entrance sequence and enter the MITTKA website directly"
           className="min-h-[44px] px-3.5 sm:px-4 py-2 border border-[#E3DDD5]/35 bg-[#1C2A39]/90 text-[#FAFAFA] hover:border-[#993333] hover:bg-[#993333] transition-colors flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E3DDD5]"
         >
           <span>SKIP ENTRANCE</span>
@@ -808,7 +810,7 @@ export const CinematicEntranceSequence: React.FC<CinematicEntranceSequenceProps>
         </button>
       </header>
 
-      {/* STAGE 01: THRESHOLD (CLOSED DOOR + ENTER MITTIKĀ) */}
+      {/* STAGE 01: THRESHOLD (CLOSED DOOR + ENTER MITTKA) */}
       {isClosedDoor && (
         <div className="relative z-40 w-full h-full flex flex-col justify-between px-4 sm:px-8 pb-8 sm:pb-12 pt-20 pointer-events-none">
           <div className="text-center max-w-lg mx-auto space-y-2 pt-2 sm:pt-4">
@@ -831,14 +833,14 @@ export const CinematicEntranceSequence: React.FC<CinematicEntranceSequenceProps>
               disabled={isButtonPressed || hasActivated}
               aria-busy={isButtonPressed}
               onClick={handleEnterPress}
-              aria-label="Enter Mittikā: open the closed architectural door and begin the entrance sequence"
+              aria-label="Enter Mittka: open the closed architectural door and begin the entrance sequence"
               className="group relative min-h-[52px] min-w-[240px] sm:min-w-[280px] px-8 py-3.5 bg-ochre text-canvas-dark border border-ochre hover:bg-[#E0B173] hover:border-paper active:scale-[0.985] active:bg-[#C28D4E] font-mono font-bold text-xs sm:text-sm uppercase tracking-[0.25em] shadow-2xl transition-all duration-200 flex items-center justify-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre focus-visible:ring-offset-2 focus-visible:ring-offset-canvas-dark disabled:opacity-70 disabled:cursor-wait"
             >
               <span
                 aria-hidden="true"
                 className="w-1.5 h-1.5 bg-canvas-dark transition-transform duration-200 group-hover:scale-125"
               />
-              <span>ENTER MITTIKĀ</span>
+              <span>ENTER MITTKA</span>
               <span
                 aria-hidden="true"
                 className="transition-transform duration-200 group-hover:translate-x-1"
@@ -902,7 +904,7 @@ export const CinematicEntranceSequence: React.FC<CinematicEntranceSequenceProps>
                   onClick={() => beginLinenHandoff(true)}
                   className="font-mono text-[10px] uppercase tracking-widest text-[#E3DDD5] hover:text-[#E8A365] underline underline-offset-4 pt-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E8A365]"
                 >
-                  ENTER MITTIKĀ WEBSITE DIRECTLY →
+                  ENTER MITTKA WEBSITE DIRECTLY →
                 </button>
               </div>
             </div>

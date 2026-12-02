@@ -50,7 +50,7 @@ export const PersistentHUD: React.FC = () => {
         <button
           type="button"
           onClick={() => navigateTo('ENTRANCE')}
-          aria-label="MITTIKA Home"
+          aria-label="MITTKA Home"
           className="hover:opacity-85 transition-opacity focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#993333] py-1"
         >
           <BrandLogo variant="original" className="h-7 lg:h-8 w-auto" />

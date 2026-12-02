@@ -92,7 +92,7 @@ class CinematicErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBo
               Unable to load cinematic experience
             </h1>
             <p className="text-xs sm:text-sm text-[#2C241E]/85 leading-relaxed font-sans">
-              Please try again, or continue to the classic MITTIKĀ website.
+              Please try again, or continue to the classic MITTKA website.
             </p>
             <div className="pt-2 flex flex-wrap justify-center gap-3 font-mono text-[10px] uppercase tracking-wider">
               <button

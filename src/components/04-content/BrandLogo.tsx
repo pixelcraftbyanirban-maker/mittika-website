@@ -8,11 +8,11 @@ export interface BrandLogoProps {
 }
 
 /**
- * BrandLogo — Single official MITTIKA logo asset preserving exact charkha + wordmark proportions (528:143).
+ * BrandLogo — Single official MITTKA logo asset preserving exact charkha + wordmark proportions (528:143).
  */
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   className = 'h-7 w-auto',
-  alt = 'MITTIKA',
+  alt = 'MITTKA',
 }) => (
   <img
     src="/assets/brand/mittika-logo-original.png"

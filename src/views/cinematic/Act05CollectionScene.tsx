@@ -235,7 +235,7 @@ export const Act05CollectionScene: React.FC<Act05CollectionSceneProps> = ({ manu
               {/* Permanent poster photograph guarantees zero blank frames & reduced-motion fallback */}
               <img
                 src="/assets/architecture/wide-gallery.jpg"
-                alt="Panoramic view of the MITTIKĀ architectural gallery room with limestone plinths and natural skylight"
+                alt="Panoramic view of the MITTKA architectural gallery room with limestone plinths and natural skylight"
                 className="w-full h-full object-cover object-center filter brightness-[0.94] contrast-[1.04]"
               />
 
@@ -245,7 +245,7 @@ export const Act05CollectionScene: React.FC<Act05CollectionSceneProps> = ({ manu
                   ref={vistaVideo.videoRef}
                   src="/assets/videos/gallery-exploration-vista.mp4"
                   poster="/assets/architecture/wide-gallery.jpg"
-                  aria-label="Panoramic gallery vista sweeping across the MITTIKĀ garment plinths"
+                  aria-label="Panoramic gallery vista sweeping across the MITTKA garment plinths"
                   tabIndex={-1}
                   {...vistaVideo.videoProps}
                   className={`absolute inset-0 w-full h-full object-cover object-center filter brightness-[0.95] contrast-[1.04] pointer-events-none transition-opacity duration-700 ease-out ${

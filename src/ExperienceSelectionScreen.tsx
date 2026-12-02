@@ -17,10 +17,10 @@ const experiences = [
   },
   {
     number: '02',
-    eyebrow: 'THE MITTKĀ WEBSITE',
+    eyebrow: 'THE MITTKA WEBSITE',
     title: 'Classic Experience',
     description:
-      'Explore the collection, discover the craft behind each piece, and move through the original MITTKĀ website.',
+      'Explore the collection, discover the craft behind each piece, and move through the original MITTKA website.',
     action: 'Explore the Website',
     href: '/classic',
     image: '/assets/models/indigo-woven-dress.png',
@@ -49,7 +49,7 @@ export const ExperienceSelectionScreen: React.FC = () => (
     <main id="experience-choices" className="mx-auto w-full max-w-[1600px] px-5 pb-10 sm:px-8 sm:pb-14 lg:px-12 lg:pb-16">
       <section aria-labelledby="selection-title" className="pb-7 pt-5 sm:pb-10 sm:pt-8 lg:pb-12">
         <p className="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#993333] sm:mb-4 sm:text-xs">
-          TWO WAYS INTO MITTKĀ
+          TWO WAYS INTO MITTKA
         </p>
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(220px,0.48fr)] lg:items-end lg:gap-12">
           <h1 id="selection-title" className="max-w-4xl font-serif text-4xl font-medium leading-[0.98] tracking-[-0.035em] sm:text-6xl lg:text-7xl xl:text-[88px]">
@@ -61,7 +61,7 @@ export const ExperienceSelectionScreen: React.FC = () => (
         </div>
       </section>
 
-      <section aria-label="Choose your MITTKĀ experience" className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-2 lg:gap-6">
+      <section aria-label="Choose your MITTKA experience" className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-2 lg:gap-6">
         {experiences.map((experience) => (
           <a
             key={experience.href}
@@ -106,7 +106,7 @@ export const ExperienceSelectionScreen: React.FC = () => (
         <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-[#2C241E]/70 sm:text-[10px]">
           MADE IN TRADITION · WORN INTO TOMORROW
         </p>
-        <p className="text-xs text-[#2C241E]/65">MITTKĀ · Modern dresses, traditional thread</p>
+        <p className="text-xs text-[#2C241E]/65">MITTKA · Modern dresses, traditional thread</p>
       </footer>
     </main>
   </div>

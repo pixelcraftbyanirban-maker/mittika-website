@@ -11,11 +11,11 @@ export const MobileTopBar: React.FC = () => {
 
   return (
     <header className="md:hidden sticky top-0 z-40 w-full h-[56px] bg-[#FAFAFA] border-b border-[#2C241E]/20 px-5 flex items-center justify-between">
-      {/* Brand (Official MITTIKA Logo) */}
+      {/* Brand (Official MITTKA Logo) */}
       <button
         type="button"
         onClick={() => navigateTo('ENTRANCE')}
-        aria-label="MITTIKA Home"
+        aria-label="MITTKA Home"
         className="hover:opacity-85 transition-opacity focus-visible:outline-none py-1"
       >
         <BrandLogo variant="original" className="h-6 w-auto" />
