@@ -1,0 +1,77 @@
+/* Isolated Stylesheet for Cinematic Prototype */
+.cinematic-canvas {
+  background-color: #CAB29A;
+  color: #2C241E;
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  overflow-x: clip;
+  font-family: inherit;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle architectural paper texture gradient overlay */
+.cinematic-grain {
+  background-image: radial-gradient(rgba(44, 36, 30, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Pinned Frame Fluid Heights */
+.cinematic-pinned-viewport {
+  height: 100vh;
+  height: 100dvh;
+  box-sizing: border-box;
+}
+
+/* Every cinematic section owns a deliberate fallback surface; no transparent gaps. */
+.cinematic-scroll-container {
+  background-color: #CAB29A;
+}
+
+.cinematic-scroll-container > .cinematic-pinned-viewport {
+  background-color: inherit;
+}
+
+/* Architectural section slice/slide transition layer */
+.cinematic-section-slice {
+  will-change: transform, opacity;
+}
+
+/* Normal document flow isolation so ScrollTrigger inner pins hand off seamlessly without covering inter-act bridges */
+main > section[id^="act-"] {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Reduced Motion Overrides */
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-section-slice {
+    display: none !important;
+  }
+
+  main > section[id^="act-"] {
+    position: relative !important;
+    top: auto !important;
+  }
+  .cinematic-scroll-container {
+    height: auto !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+  }
+
+  .cinematic-pinned-viewport {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+  }
+
+  .cinematic-animated-element {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

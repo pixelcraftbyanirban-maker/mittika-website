@@ -54,20 +54,19 @@ export const TextilePavilionView: React.FC = () => {
   };
 
   return (
-    <div className="relative min-h-[calc(100vh-72px)] bg-linen text-warm-black flex flex-col justify-between py-6 sm:py-10 px-4 overflow-hidden">
-      {/* Static Pavilion Rotunda Architectural Backdrop by Default */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-30 z-0" aria-hidden="true">
+    <div className="relative min-h-[calc(100vh-72px)] bg-[#CAB29A] text-[#2C241E] flex flex-col justify-between py-6 sm:py-10 px-4 overflow-hidden">
+      {/* Static Pavilion Rotunda Architectural Backdrop (clean photography, no opaque scrim) */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-35 z-0" aria-hidden="true">
         <img
           src="/assets/architecture/rotunda-pavilion.png"
           alt=""
           className="w-full h-full object-cover filter brightness-[0.98] contrast-[1.02]"
         />
-        <div className="absolute inset-0 bg-linen/55 mix-blend-multiply pointer-events-none" />
       </div>
 
-      {/* User-Triggered Pavilion Spatial Motion Backdrop (ENV-03 Contextual Experience) */}
+      {/* User-Triggered Pavilion Spatial Motion Backdrop */}
       {isPavilionMotionActive && (
-        <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-35 z-0" aria-hidden="true">
+        <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-45 z-0" aria-hidden="true">
           <AmbientVideo
             key={VIDEO_CATALOG.textilePavilion.canonicalPath}
             src={VIDEO_CATALOG.textilePavilion.canonicalPath}
@@ -79,53 +78,49 @@ export const TextilePavilionView: React.FC = () => {
             isActive={isPavilionMotionActive && !isAnyOverlayOpen && !isSpatialTransitioning}
             ariaLabel="Chapter 06: Textile Pavilion in Fashion Gallery Rotunda Material Contemplation"
           />
-          <div className="absolute inset-0 bg-linen/50 mix-blend-multiply pointer-events-none" />
         </div>
       )}
 
-      {/* 14m Circular Oculus Beam Background (Figma 5:15) */}
+      {/* Architectural Pavilion Sanctuary Floor Datum */}
       <div
-        className="absolute left-1/2 -translate-x-1/2 top-[40px] w-[500px] sm:w-[650px] md:w-[720px] aspect-square pointer-events-none opacity-60 z-[1]"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(250,250,250,0.85) 0%, rgba(227,221,213,0.3) 60%, rgba(227,221,213,0) 80%)',
-        }}
+        className="hidden lg:block absolute inset-x-10 top-6 bottom-6 border border-[#2C241E]/20 pointer-events-none z-[1]"
         aria-hidden="true"
       />
 
       {/* Main Center Stage */}
       <div className="relative z-10 flex-1 flex items-center justify-center">
-        {/* Desktop Textile Swatch & Loupe Monolith (Figma 5:16) */}
-        <div className="hidden md:flex flex-col justify-between w-full max-w-[620px] bg-paper border border-neutral-300 p-8 rounded-none">
-          {/* Header (Figma 5:17) */}
-          <div className="flex items-center justify-between font-mono text-[11px] pb-4">
-            <span className="font-bold text-clay-red uppercase tracking-wider">
+        {/* Desktop Textile Swatch & Loupe Monolith (Card A Paper + Clay Accent) */}
+        <div className="hidden md:flex flex-col justify-between w-full max-w-[620px] bg-[#FAFAFA] border border-[#E3DDD5] border-t-2 border-t-[#993333] p-8 rounded-none text-[#2C241E]">
+          {/* Header */}
+          <div className="flex items-center justify-between font-mono text-[11px] pb-4 border-b border-[#E3DDD5]">
+            <span className="font-bold text-[#993333] uppercase tracking-wider">
               TEXTILE ENTRY 0{activeTextileIndex + 1} OF 0{TEXTILE_SPECIMENS.length} · DETAILS UNCONFIRMED
             </span>
             <div className="flex items-center gap-2">
-              <span className="text-warm-black/55 uppercase tracking-wider">
+              <span className="text-[#2C241E]/80 uppercase tracking-wider">
                 MATERIAL DETAILS UNCONFIRMED
               </span>
-              <span className="text-neutral-300">|</span>
+              <span className="text-[#2C241E]/30">|</span>
               {!isPavilionMotionActive ? (
                 <button
                   type="button"
                   onClick={() => setIsPavilionMotionActive(true)}
-                  className="font-mono text-[9px] uppercase tracking-wider text-indigo-navy hover:text-clay-red transition-colors underline font-bold"
+                  className="font-mono text-[9px] uppercase tracking-wider text-[#1C2A39] hover:text-[#993333] transition-colors underline font-bold"
                   title="Activate Chapter 06: Pavilion Spatial Environment Motion"
                 >
                   ▷ CH 06 PAVILION VISTA
                 </button>
               ) : (
                 <div className="flex items-center gap-1.5">
-                  <span className="font-mono text-[9px] text-ochre font-bold uppercase tracking-wider">
-                    ● CH 06 ACTIVE
+                  <span className="font-mono text-[9px] text-[#993333] font-bold uppercase tracking-wider inline-flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 bg-[#E8A365] inline-block" aria-hidden="true" />
+                    CH 06 ACTIVE
                   </span>
-                  <span className="text-neutral-300">·</span>
+                  <span className="text-[#2C241E]/30">·</span>
                   <button
                     type="button"
                     onClick={() => setIsPavilionMotionActive(false)}
-                    className="font-mono text-[9px] uppercase tracking-wider text-clay-red hover:text-warm-black transition-colors underline font-bold"
+                    className="font-mono text-[9px] uppercase tracking-wider text-[#1C2A39] hover:text-[#993333] transition-colors underline font-bold"
                     title="Exit Pavilion Motion"
                   >
                     ✕ EXIT
@@ -135,35 +130,35 @@ export const TextilePavilionView: React.FC = () => {
             </div>
           </div>
 
-          {/* Tactile Fabric Weave Texture Canvas (Figma 5:20) */}
-          <div className="relative w-full h-[250px] bg-indigo-navy border border-neutral-300 p-5 flex flex-col justify-between overflow-hidden shadow-inner group">
+          {/* Tactile Fabric Weave Texture Canvas */}
+          <div className="relative w-full h-[250px] bg-[#CAB29A] p-5 mt-4 flex flex-col justify-between overflow-hidden group">
             {/* Background Texture Image with Loupe Zoom */}
             <img
               src={activeSpecimen.images.macro}
               alt="Unconfirmed textile image; material identification awaiting confirmation"
-              className={`absolute inset-0 w-full h-full object-cover object-center opacity-70 transition-transform duration-700 ease-out ${
+              className={`absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out ${
                 isZoomed ? 'scale-175' : 'scale-100'
               }`}
             />
-            <div className="absolute inset-0 bg-indigo-navy/40 pointer-events-none" />
 
-            {/* Top Indicator */}
-            <div className="relative z-10">
-              <span className="font-mono text-[11px] text-ochre uppercase tracking-wider">
-                {isZoomed ? '● 2.0x OPTICAL MACRO LOUPE ACTIVE' : '○ 1.0x OPTICAL FIELD RESOLUTION'}
+            {/* Top Indicator (Warm Paper Glass) */}
+            <div className="relative z-10 self-start bg-[#FAFAFA]/[0.86] backdrop-blur-[10px] border border-[#2C241E]/15 border-l-2 border-l-[#993333] px-2.5 py-1 inline-flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 bg-[#993333] inline-block" aria-hidden="true" />
+              <span className="font-mono text-[10px] text-[#2C241E] uppercase tracking-wider font-bold">
+                {isZoomed ? '2.0x OPTICAL MACRO LOUPE ACTIVE' : '1.0x OPTICAL FIELD RESOLUTION'}
               </span>
             </div>
 
-            {/* Center Title */}
-            <div className="relative z-10 text-center px-4">
-              <h3 className="font-serif font-medium text-2xl lg:text-[28px] text-paper leading-tight">
+            {/* Center Title (Warm Editorial Glass) */}
+            <div className="relative z-10 self-center bg-[#FAFAFA]/[0.86] backdrop-blur-[12px] border border-[#2C241E]/15 border-t-2 border-t-[#993333] px-4 py-2 text-center">
+              <h3 className="font-serif font-medium text-xl lg:text-2xl text-[#2C241E] leading-tight">
                 Textile details awaiting confirmation
               </h3>
             </div>
 
             {/* Footer Details & Zoom Buttons */}
-            <div className="relative z-10 flex items-center justify-between pt-2 border-t border-paper/20">
-              <span className="font-mono text-[10px] text-paper/70 tracking-wider">
+            <div className="relative z-10 flex items-center justify-between pt-2">
+              <span className="bg-[#FAFAFA]/[0.86] backdrop-blur-[10px] border border-[#2C241E]/15 px-2.5 py-1 font-mono text-[10px] text-[#2C241E] tracking-wider">
                 Textile details awaiting confirmation
               </span>
 
@@ -173,8 +168,8 @@ export const TextilePavilionView: React.FC = () => {
                   onClick={() => setIsZoomed(true)}
                   className={`h-[36px] px-3 font-mono text-[11px] uppercase tracking-wider transition-colors rounded-none ${
                     isZoomed
-                      ? 'bg-paper text-indigo-navy font-bold'
-                      : 'bg-paper/20 text-paper border border-paper/40 hover:bg-paper/30'
+                      ? 'bg-[#993333] text-[#FAFAFA] font-bold'
+                      : 'bg-[#FAFAFA] text-[#2C241E] border border-[#1C2A39]/30 hover:border-[#993333]'
                   }`}
                 >
                   + 2.0x ZOOM
@@ -184,8 +179,8 @@ export const TextilePavilionView: React.FC = () => {
                   onClick={() => setIsZoomed(false)}
                   className={`h-[36px] px-3 font-mono text-[11px] uppercase tracking-wider transition-colors rounded-none ${
                     !isZoomed
-                      ? 'bg-paper text-indigo-navy font-bold'
-                      : 'bg-paper/20 text-paper border border-paper/40 hover:bg-paper/30'
+                      ? 'bg-[#993333] text-[#FAFAFA] font-bold'
+                      : 'bg-[#FAFAFA] text-[#2C241E] border border-[#1C2A39]/30 hover:border-[#993333]'
                   }`}
                 >
                   1.0x RESET
@@ -194,13 +189,13 @@ export const TextilePavilionView: React.FC = () => {
             </div>
           </div>
 
-          {/* Footer Metadata & Trigger (Figma 5:30) */}
+          {/* Footer Metadata & Trigger */}
           <div className="flex items-center justify-between pt-5">
             <div className="flex flex-col gap-1">
-              <p className="font-sans font-medium text-[13px] text-warm-black">
+              <p className="font-sans font-medium text-[13px] text-[#2C241E]">
                 Textile details awaiting confirmation
               </p>
-              <p className="font-mono text-[11px] text-warm-black/60 uppercase tracking-tight">
+              <p className="font-mono text-[11px] text-[#993333] font-bold uppercase tracking-tight">
                 RELATED CATALOG LINKS AWAITING CONFIRMATION
               </p>
             </div>
@@ -208,18 +203,18 @@ export const TextilePavilionView: React.FC = () => {
             <button
               type="button"
               onClick={handleOpenDossier}
-              className="h-[44px] px-5 bg-indigo-navy hover:bg-clay-red active:bg-warm-black text-paper font-mono font-bold text-[10px] uppercase tracking-wider transition-colors border border-indigo-navy hover:border-clay-red rounded-none flex items-center justify-center"
+              className="h-[44px] px-5 bg-[#1C2A39] hover:bg-[#993333] text-[#FAFAFA] font-mono font-bold text-[10px] uppercase tracking-wider transition-colors border border-[#1C2A39] hover:border-[#993333] rounded-none flex items-center justify-center"
             >
               VIEW TEXTILE ENTRY →
             </button>
           </div>
         </div>
 
-        {/* Mobile Textile Card (Figma 10:2 / 10:9) */}
-        <div className="md:hidden w-full max-w-[360px] bg-paper border border-neutral-300 p-5 flex flex-col gap-4 rounded-none">
+        {/* Mobile Textile Card (Card A Paper + Clay Accent) */}
+        <div className="md:hidden w-full max-w-[360px] bg-[#FAFAFA] border border-[#E3DDD5] border-t-2 border-t-[#993333] p-5 flex flex-col gap-4 rounded-none text-[#2C241E]">
           {/* Header */}
           <div className="flex items-center justify-between font-mono text-[10px]">
-            <span className="font-bold text-clay-red uppercase tracking-wider">
+            <span className="font-bold text-[#993333] uppercase tracking-wider">
               WORKING TEXTILE ENTRY 0{activeTextileIndex + 1} OF 0{TEXTILE_SPECIMENS.length}
             </span>
             <div className="flex items-center gap-1.5">
@@ -227,19 +222,20 @@ export const TextilePavilionView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsPavilionMotionActive(true)}
-                  className="font-mono text-[9px] text-indigo-navy font-bold uppercase tracking-wider underline"
+                  className="font-mono text-[9px] text-[#1C2A39] font-bold uppercase tracking-wider underline"
                 >
                   ▷ CH 06 VISTA
                 </button>
               ) : (
                 <div className="flex items-center gap-1">
-                  <span className="font-mono text-[8px] text-ochre font-bold uppercase tracking-wider">
-                    ● CH 06
+                  <span className="font-mono text-[8px] text-[#993333] font-bold uppercase tracking-wider inline-flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 bg-[#E8A365] inline-block" aria-hidden="true" />
+                    CH 06
                   </span>
                   <button
                     type="button"
                     onClick={() => setIsPavilionMotionActive(false)}
-                    className="font-mono text-[9px] text-clay-red font-bold uppercase tracking-wider underline"
+                    className="font-mono text-[9px] text-[#1C2A39] font-bold uppercase tracking-wider underline"
                   >
                     ✕ EXIT
                   </button>
@@ -249,21 +245,21 @@ export const TextilePavilionView: React.FC = () => {
           </div>
 
           {/* Canvas */}
-          <div className="relative w-full h-[220px] bg-indigo-navy border border-neutral-300 p-4 flex flex-col justify-between overflow-hidden">
+          <div className="relative w-full h-[220px] bg-[#CAB29A] p-4 flex flex-col justify-between overflow-hidden">
             <img
               src={activeSpecimen.images.macro}
               alt="Unconfirmed textile image; material identification awaiting confirmation"
-              className={`absolute inset-0 w-full h-full object-cover opacity-75 transition-transform duration-500 ${
+              className={`absolute inset-0 w-full h-full object-cover transition-transform duration-500 ${
                 isZoomed ? 'scale-175' : 'scale-100'
               }`}
             />
-            <div className="absolute inset-0 bg-indigo-navy/40 pointer-events-none" />
 
-            <span className="relative z-10 font-mono text-[10px] text-ochre uppercase">
-              {isZoomed ? '● 2.0x MACRO LOUPE (TOUCH PAN)' : '○ 1.0x OPTICAL FIELD'}
+            <span className="relative z-10 self-start bg-[#FAFAFA]/[0.86] backdrop-blur-[10px] border border-[#2C241E]/15 border-l-2 border-l-[#993333] px-2 py-0.5 font-mono text-[10px] text-[#2C241E] uppercase inline-flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 bg-[#993333] inline-block" aria-hidden="true" />
+              {isZoomed ? '2.0x MACRO LOUPE (TOUCH PAN)' : '1.0x OPTICAL FIELD'}
             </span>
 
-            <h3 className="relative z-10 font-serif font-bold text-lg text-paper leading-tight drop-shadow">
+            <h3 className="relative z-10 self-center bg-[#FAFAFA]/[0.86] backdrop-blur-[12px] border border-[#2C241E]/15 border-t-2 border-t-[#993333] px-3 py-1.5 font-serif font-bold text-base text-[#2C241E] leading-tight">
               Textile details awaiting confirmation
             </h3>
 
@@ -272,7 +268,7 @@ export const TextilePavilionView: React.FC = () => {
                 type="button"
                 onClick={() => setIsZoomed(true)}
                 className={`h-[36px] px-3 font-mono text-[10px] uppercase tracking-wider rounded-none ${
-                  isZoomed ? 'bg-paper text-indigo-navy font-bold' : 'bg-paper/20 text-paper border border-paper/40'
+                  isZoomed ? 'bg-[#993333] text-[#FAFAFA] font-bold' : 'bg-[#FAFAFA] text-[#2C241E] border border-[#1C2A39]/30'
                 }`}
               >
                 + 2.0x ZOOM
@@ -281,7 +277,7 @@ export const TextilePavilionView: React.FC = () => {
                 type="button"
                 onClick={() => setIsZoomed(false)}
                 className={`h-[36px] px-3 font-mono text-[10px] uppercase tracking-wider rounded-none ${
-                  !isZoomed ? 'bg-paper text-indigo-navy font-bold' : 'bg-paper/20 text-paper border border-paper/40'
+                  !isZoomed ? 'bg-[#993333] text-[#FAFAFA] font-bold' : 'bg-[#FAFAFA] text-[#2C241E] border border-[#1C2A39]/30'
                 }`}
               >
                 1.0x RESET
@@ -293,7 +289,7 @@ export const TextilePavilionView: React.FC = () => {
           <button
             type="button"
             onClick={handleOpenDossier}
-            className="w-full h-[48px] bg-indigo-navy text-paper font-mono font-bold text-[10px] uppercase tracking-wider border border-indigo-navy flex items-center justify-center rounded-none"
+            className="w-full h-[48px] bg-[#1C2A39] text-[#FAFAFA] font-mono font-bold text-[10px] uppercase tracking-wider border border-[#1C2A39] flex items-center justify-center rounded-none hover:bg-[#993333] hover:border-[#993333]"
           >
             VIEW WORKING TEXTILE ENTRY →
           </button>

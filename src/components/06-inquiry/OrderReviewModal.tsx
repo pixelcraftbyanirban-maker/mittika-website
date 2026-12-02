@@ -44,9 +44,9 @@ export const OrderReviewModal: React.FC = () => {
       }
     >
       <div className="space-y-6">
-        {/* Specimen Review Table matching Figma 8:9 */}
-        <div className="bg-[#E3DDD5]/35 border border-neutral-300 p-5 sm:p-6 space-y-4">
-          <div className="flex items-center justify-between font-mono text-[10px] font-bold text-neutral-500 uppercase tracking-wider pb-2 border-b border-neutral-300">
+        {/* Specimen Review Table (Card A Paper Surface) */}
+        <div className="bg-[#FAFAFA] border border-[#E3DDD5] border-t-2 border-t-[#993333] p-5 sm:p-6 space-y-4 text-[#2C241E]">
+          <div className="flex items-center justify-between font-mono text-[10px] font-bold text-[#993333] uppercase tracking-wider pb-2 border-b border-[#E3DDD5]">
             <span>SELECTED SPECIMEN</span>
             <span>PRICE STATUS</span>
           </div>
@@ -58,38 +58,38 @@ export const OrderReviewModal: React.FC = () => {
                 className="flex items-start justify-between gap-4"
               >
                 <div className="space-y-0.5">
-                  <h4 className="font-serif text-lg font-bold text-warm-black leading-snug">
+                  <h4 className="font-serif text-lg font-bold text-[#2C241E] leading-snug">
                     {item.garment.title} (Qty: {item.quantity})
                   </h4>
-                  <p className="font-sans text-xs text-warm-black/70">
-              Size and material details are unconfirmed · Selected size: {item.selectedSize}
+                  <p className="font-sans text-xs text-[#2C241E]/80">
+                    Size and material details are unconfirmed · Selected size: {item.selectedSize}
                   </p>
                 </div>
-                <span className="font-mono text-sm font-bold text-indigo-navy shrink-0">
+                <span className="font-mono text-sm font-bold text-[#1C2A39] shrink-0">
                   {item.garment.pricing.display}
                 </span>
               </div>
             ))}
           </div>
 
-          <div className="h-px bg-neutral-300 pt-1" />
+          <div className="h-px bg-[#E3DDD5] pt-1" />
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1 pt-2 font-mono">
-            <span className="text-[11px] text-warm-black/70 uppercase">
+            <span className="text-[11px] text-[#2C241E]/80 uppercase">
               TOTAL PRICE STATUS:
             </span>
-            <span className="text-base font-bold text-indigo-navy">
+            <span className="text-base font-bold text-[#993333]">
               {totalValuation}
             </span>
           </div>
         </div>
 
-        {/* Preview status; keep the existing inquiry flow unchanged. */}
-        <div className="bg-[#E3DDD5]/50 border border-neutral-300 p-4 space-y-1.5">
-          <span className="font-mono text-[10px] text-clay-red font-bold uppercase tracking-wider block">
+        {/* Preview status (Card B Warm Linen Information Box) */}
+        <div className="bg-[#E3DDD5] border-l-2 border-l-[#993333] p-4 space-y-1.5 text-[#2C241E]">
+          <span className="font-mono text-[10px] text-[#993333] font-bold uppercase tracking-wider block">
             PREVIEW STATUS
           </span>
-          <p className="font-sans text-xs text-warm-black/80 leading-relaxed">
+          <p className="font-sans text-xs text-[#2C241E] leading-relaxed">
             This local preview does not send your details to Mittka or reserve products. Product, size, material, price, and availability details are awaiting confirmation.
           </p>
         </div>

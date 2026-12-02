@@ -12,6 +12,13 @@
   --color-warm-ochre: #E8A365;
   --color-border-linen: #C8C2B8;
 
+  /* Formalized Cinematic Experience Tokens */
+  --color-canvas-dark: #1C2A39;
+  --color-canvas-charcoal: #1C2A39;
+  --color-bone-white: #F7F5F0;
+  --color-thread-ochre: #C4975A;
+  --color-ochre: #C4975A;
+
   /* Typography */
   --font-display: 'Cormorant Garamond', 'Recoleta', Georgia, serif;
   --font-body: 'Inter', 'Neutral Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -21,6 +28,15 @@
   --radius-none: 0px;
 }
 
+/* Warm architectural surfaces: keep the experience grounded without true-black panels. */
+[class*="bg-neutral-950"] {
+  background-color: #1C2A39 !important;
+}
+
+[class*="bg-neutral-900"] {
+  background-color: #1C2A39 !important;
+}
+
 @layer base {
   * {
     box-sizing: border-box;
@@ -28,14 +44,14 @@
   }
 
   html, body {
-    background-color: var(--color-linen);
-    color: var(--color-warm-black);
+    background-color: #CAB29A;
+    color: #2C241E;
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     margin: 0;
     padding: 0;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   /* Custom scrollbar for museum broadsheet */

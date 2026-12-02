@@ -25,10 +25,14 @@ export interface GarmentCraftDetails {
   textileSpecimenId?: string;
 }
 
+export type PricingState = 'CONFIRMED' | 'ON_INQUIRY' | 'ATELIER_QUEUE' | 'AWAITING_CONFIRMATION';
+
+export type ContentVerificationStatus = 'DRAFT' | 'AWAITING_CONFIRMATION' | 'VERIFIED';
+
 export interface GarmentPricing {
   valuation: number | null;
   display: string;
-  state: 'CONFIRMED' | 'ON_INQUIRY' | 'ATELIER_QUEUE';
+  state: PricingState;
 }
 
 export interface GarmentImages {
@@ -50,6 +54,7 @@ export interface Garment {
   price: number | null; // quad-state resilience
   formattedPrice: string;
   status: string;
+  verificationStatus?: ContentVerificationStatus;
   availableSizes: string[];
   customQueueSizes: string[];
   narrative: string;

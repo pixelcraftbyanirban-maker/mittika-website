@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { GARMENT_CATALOG } from '../data/catalog';
 import { Garment } from '../types';
 import { ExhibitCard } from '../components/04-content/ExhibitCard';
+import { WovenBackdrop } from '../components/04-content/WovenBackdrop';
 
 export const LookbookView: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<string>('ALL');
@@ -53,15 +54,17 @@ export const LookbookView: React.FC = () => {
   });
 
   return (
-    <div className="min-h-[calc(100vh-72px)] bg-paper text-warm-black flex flex-col justify-between">
-      {/* Header & Filter Bar matching Figma 5:80 / 10:50 */}
-      <div className="bg-paper border-b border-neutral-300 px-6 sm:px-12 py-5 sm:py-6">
-        <div className="max-w-[1344px] mx-auto flex flex-col gap-4">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-            <h2 className="font-serif text-2xl sm:text-[32px] font-bold text-warm-black leading-tight">
+    <div className="relative min-h-[calc(100vh-72px)] bg-[#CAB29A] text-[#2C241E] flex flex-col justify-between overflow-hidden">
+      <WovenBackdrop textureOpacityClassName="opacity-[0.22]" />
+
+      {/* Header & Filter Bar (Warm Editorial Translucent Linen Glass) */}
+      <div className="relative z-10 bg-[#E3DDD5]/[0.86] backdrop-blur-[12px] border-b border-[#2C241E]/15 px-6 sm:px-12 py-6 sm:py-8">
+        <div className="max-w-[1344px] mx-auto flex flex-col gap-5">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <h2 className="font-serif text-2xl sm:text-[32px] font-bold text-[#2C241E] leading-tight">
               Collection Lookbook Index
             </h2>
-            <span className="font-mono text-[11px] text-neutral-500 uppercase tracking-wider">
+            <span className="bg-[#FAFAFA]/[0.88] text-[#2C241E] border border-[#2C241E]/15 border-l-2 border-l-[#993333] px-3 py-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider">
               WORKING CATALOG · DETAILS AND ASSET MAPPINGS AWAIT MITTKA CONFIRMATION
             </span>
           </div>
@@ -82,8 +85,8 @@ export const LookbookView: React.FC = () => {
                   onClick={() => setActiveFilter(chip.id)}
                   className={`h-9 px-3.5 sm:px-4 text-[10px] font-mono tracking-wider uppercase transition-colors shrink-0 whitespace-nowrap border ${
                     isActive
-                      ? 'bg-indigo-navy border-indigo-navy text-paper font-bold'
-                      : 'bg-[#E3DDD5]/40 border-neutral-300 text-warm-black hover:border-neutral-400'
+                      ? 'bg-[#1C2A39] border-[#1C2A39] text-[#FAFAFA] font-bold'
+                      : 'bg-[#FAFAFA] border-[#1C2A39]/20 text-[#2C241E] hover:border-[#993333]'
                   }`}
                 >
                   {chip.label}
@@ -95,19 +98,19 @@ export const LookbookView: React.FC = () => {
       </div>
 
       {/* Main Catalog Editorial Grid matching Figma 5:97 */}
-      <main className="flex-1 max-w-[1344px] mx-auto w-full px-6 sm:px-12 py-8">
+      <main className="relative z-10 flex-1 max-w-[1344px] mx-auto w-full px-6 sm:px-12 py-8">
         {filteredGarments.length === 0 ? (
-          <div className="text-center py-16 space-y-4 bg-paper border border-neutral-300 p-8">
-            <h3 className="font-serif text-2xl font-medium text-warm-black">
+          <div className="text-center py-16 space-y-4 bg-[#FAFAFA] border border-[#E3DDD5] p-8">
+            <h3 className="font-serif text-2xl font-medium text-[#2C241E]">
               No Specimens Match Selected Criteria
             </h3>
-            <p className="font-sans text-xs text-neutral-500 max-w-xs mx-auto">
+            <p className="font-sans text-xs text-[#2C241E]/80 max-w-xs mx-auto">
               Reset your filters to explore the complete five-exhibit curatorial collection.
             </p>
             <button
               type="button"
               onClick={() => setActiveFilter('ALL')}
-              className="font-mono text-xs uppercase underline tracking-wider text-indigo-navy"
+              className="font-mono text-xs uppercase underline tracking-wider text-[#993333] font-bold"
             >
               Reset All Filters
             </button>
@@ -121,11 +124,11 @@ export const LookbookView: React.FC = () => {
         )}
       </main>
 
-      {/* Curatorial Ledger Footer */}
-      <footer className="border-t border-neutral-300 bg-paper px-6 sm:px-12 py-4 font-mono text-[11px] text-neutral-500">
+      {/* Curatorial Ledger Footer (Warm Editorial Translucent Linen Glass) */}
+      <footer className="relative z-10 border-t border-[#2C241E]/15 bg-[#E3DDD5]/[0.86] backdrop-blur-[12px] px-6 sm:px-12 py-4 font-mono text-[11px] text-[#2C241E]">
         <div className="max-w-[1344px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-            <span>PRODUCT DETAILS ARE UNCONFIRMED</span>
-            <span>THIS PREVIEW CATALOG DOES NOT CONFIRM INVENTORY OR PRODUCTION</span>
+          <span>PRODUCT DETAILS ARE UNCONFIRMED</span>
+          <span>THIS PREVIEW CATALOG DOES NOT CONFIRM INVENTORY OR PRODUCTION</span>
         </div>
       </footer>
     </div>

@@ -14,6 +14,13 @@ export default {
         'clay-red': '#993333',
         'warm-ochre': '#E8A365',
         'border-linen': '#C8C2B8',
+
+        // Formalized Cinematic Experience Tokens
+        'canvas-dark': '#1C2A39',        // Indigo Navy gallery canvas (Acts 03 & 04)
+        'canvas-charcoal': '#1C2A39',    // Indigo Navy canvas (Act 02 & Preview HUD)
+        'bone-white': '#F7F5F0',         // Architectural bone-white text on dark canvas
+        'thread-ochre': '#C4975A',       // Raw ochre vector thread stroke
+        'ochre': '#C4975A',              // Canonical ochre accent token alias
       },
       fontFamily: {
         display: ['"Cormorant Garamond"', 'Recoleta', 'Georgia', 'serif'],

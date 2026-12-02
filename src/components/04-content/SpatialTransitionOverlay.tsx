@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { useNavigation } from '../../context/NavigationContext';
 import { AmbientVideo } from './AmbientVideo';
 import { VIDEO_CATALOG } from '../../data/videos';
+import { BrandLogo } from './BrandLogo';
 
 export const SpatialTransitionOverlay: React.FC = () => {
   const {
@@ -161,17 +162,17 @@ export const SpatialTransitionOverlay: React.FC = () => {
         </button>
       </div>
 
-      {/* Center Cinematic Title Card */}
-      <div className="relative z-10 text-center max-w-xl mx-auto space-y-3 px-4">
-        <p className="font-mono text-[10px] sm:text-xs text-ochre uppercase tracking-[0.25em] font-medium">
+      {/* Center Cinematic Title Card (Warm Translucent Paper Glass) */}
+      <div className="relative z-10 text-center max-w-xl mx-auto space-y-3 bg-[#FAFAFA]/[0.86] backdrop-blur-[14px] border border-[#2C241E]/15 border-t-2 border-t-[#993333] shadow-[0_2px_12px_rgba(44,36,30,0.12)] p-6 sm:p-8">
+        <p className="font-mono text-[10px] sm:text-xs text-[#993333] uppercase tracking-[0.25em] font-bold">
           {isDoorTransition
             ? 'WELCOME TO MITTKA'
             : 'EXPLORE THE COLLECTION'}
         </p>
-        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-paper leading-tight tracking-wide">
+        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-[#2C241E] leading-tight tracking-wide">
           Modern Dresses, Traditional Thread
         </h2>
-        <p className="font-sans text-xs sm:text-sm text-paper/75 max-w-md mx-auto leading-relaxed">
+        <p className="font-sans text-xs sm:text-sm text-[#2C241E]/85 max-w-md mx-auto leading-relaxed">
           {isDoorTransition
             ? 'Explore modern-day dresses made using traditional thread.'
             : 'Continue exploring dresses and their material details.'}
@@ -179,13 +180,13 @@ export const SpatialTransitionOverlay: React.FC = () => {
       </div>
 
       {/* Bottom Status / Timeline */}
-      <div className="relative z-10 flex items-center justify-between font-mono text-[9px] sm:text-[10px] text-paper/70 uppercase tracking-widest">
+      <div className="relative z-10 flex items-center justify-between font-mono text-[9px] sm:text-[10px] text-paper/85 uppercase tracking-widest">
         <span>
           {isDoorTransition
             ? 'COLLECTION ENTRY'
             : 'COLLECTION TRANSITION'}
         </span>
-        <span className="hidden sm:inline">MITTKA</span>
+        <BrandLogo className="hidden sm:block h-5 w-auto" />
         <span>MODERN DRESSES · TRADITIONAL THREAD</span>
       </div>
     </div>

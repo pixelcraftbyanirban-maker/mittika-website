@@ -2,6 +2,7 @@ import React from 'react';
 import { useNavigation } from '../../context/NavigationContext';
 import { useBag } from '../../context/BagContext';
 import { useAudio } from '../../context/AudioContext';
+import { BrandLogo } from '../04-content/BrandLogo';
 
 export const MobileTopBar: React.FC = () => {
   const { navigateTo, openBag } = useNavigation();
@@ -9,14 +10,15 @@ export const MobileTopBar: React.FC = () => {
   const { isMuted, toggleAudio } = useAudio();
 
   return (
-    <header className="md:hidden sticky top-0 z-40 w-full h-[56px] bg-paper/95 backdrop-blur-md border-b border-neutral-300 px-5 flex items-center justify-between">
-      {/* Brand (Figma 9:4) */}
+    <header className="md:hidden sticky top-0 z-40 w-full h-[56px] bg-[#FAFAFA] border-b border-[#2C241E]/20 px-5 flex items-center justify-between">
+      {/* Brand (Official MITTIKA Logo) */}
       <button
         type="button"
         onClick={() => navigateTo('ENTRANCE')}
-        className="font-serif font-bold text-xl text-warm-black tracking-wide focus-visible:outline-none"
+        aria-label="MITTIKA Home"
+        className="hover:opacity-85 transition-opacity focus-visible:outline-none py-1"
       >
-        Mittka
+        <BrandLogo variant="original" className="h-6 w-auto" />
       </button>
 
       {/* Audio & Bag Actions (Figma 9:5) */}

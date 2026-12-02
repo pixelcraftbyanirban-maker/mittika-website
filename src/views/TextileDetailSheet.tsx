@@ -197,7 +197,7 @@ export const TextileDetailSheet: React.FC = () => {
                   ariaLabel={`${chapterInfo.title} dynamic weave macro motion sequence`}
                 />
                 <div className="absolute top-3 left-3 right-3 z-10 pointer-events-none">
-                  <span className="font-mono text-[9px] uppercase tracking-wider text-ochre font-bold bg-warm-black/80 px-2 py-1 border border-ochre/30 block text-center">
+                  <span className="font-mono text-[9px] uppercase tracking-wider text-[#FAFAFA] font-bold bg-[#1C2A39] px-2.5 py-1 border-l-2 border-[#993333] block text-center">
                     ● {chapterInfo.title}
                   </span>
                 </div>
@@ -291,29 +291,29 @@ export const TextileDetailSheet: React.FC = () => {
           Textile description awaiting confirmation from Mittka.
         </p>
 
-        {/* Technical Ledger matching Figma 7:81 */}
-        <div className="bg-[#E3DDD5]/40 border border-neutral-300 p-4 space-y-2.5 font-mono text-xs">
-          <div className="flex items-center justify-between py-1 border-b border-neutral-200">
-            <span className="text-[10px] uppercase text-neutral-500">ORIGIN &amp; LOOM</span>
-            <span className="font-sans text-[11px] font-medium text-warm-black text-right">
+        {/* Technical Ledger (Card B Warm Linen Information Box) */}
+        <div className="bg-[#E3DDD5] border border-[#1C2A39]/15 border-l-2 border-l-[#993333] p-4 space-y-2.5 font-mono text-xs text-[#2C241E]">
+          <div className="flex items-center justify-between py-1 border-b border-[#2C241E]/15">
+            <span className="text-[10px] uppercase text-[#993333] font-bold">ORIGIN &amp; LOOM</span>
+            <span className="font-sans text-[11px] font-medium text-[#2C241E] text-right">
               Awaiting confirmation
             </span>
           </div>
-          <div className="flex items-center justify-between py-1 border-b border-neutral-200">
-            <span className="text-[10px] uppercase text-neutral-500">FIBER &amp; WEIGHT</span>
-            <span className="font-sans text-[11px] font-medium text-warm-black text-right">
+          <div className="flex items-center justify-between py-1 border-b border-[#2C241E]/15">
+            <span className="text-[10px] uppercase text-[#993333] font-bold">FIBER &amp; WEIGHT</span>
+            <span className="font-sans text-[11px] font-medium text-[#2C241E] text-right">
               Awaiting confirmation
             </span>
           </div>
-          <div className="flex items-center justify-between py-1 border-b border-neutral-200">
-            <span className="text-[10px] uppercase text-neutral-500">DYE PROCESS</span>
-            <span className="font-sans text-[11px] font-medium text-warm-black text-right">
+          <div className="flex items-center justify-between py-1 border-b border-[#2C241E]/15">
+            <span className="text-[10px] uppercase text-[#993333] font-bold">DYE PROCESS</span>
+            <span className="font-sans text-[11px] font-medium text-[#2C241E] text-right">
               Awaiting confirmation
             </span>
           </div>
           <div className="flex items-center justify-between py-1">
-            <span className="text-[10px] uppercase text-neutral-500">ARTISAN LEAD</span>
-            <span className="font-sans text-[11px] font-medium text-warm-black text-right">
+            <span className="text-[10px] uppercase text-[#993333] font-bold">ARTISAN LEAD</span>
+            <span className="font-sans text-[11px] font-medium text-[#2C241E] text-right">
               Awaiting confirmation
             </span>
           </div>

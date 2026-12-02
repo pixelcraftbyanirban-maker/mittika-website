@@ -114,27 +114,27 @@ export const Modal: React.FC<ModalProps> = ({
         aria-modal="true"
         aria-labelledby="modal-title"
         className={`
-          relative w-full ${maxWidth} mx-4 bg-paper text-warm-black border border-neutral-300
+          relative w-full ${maxWidth} mx-4 bg-[#CAB29A] text-[#2C241E] border border-[#2C241E]/25
           flex flex-col max-h-[90vh] z-50 transition-all duration-300 ease-out outline-none
           rounded-none ${className}
         `}
       >
         {/* Modal Header */}
-        <header className="px-6 py-4 border-b border-neutral-200 flex items-center justify-between bg-paper sticky top-0 z-10">
+        <header className="px-6 py-4 border-b border-[#2C241E]/15 flex items-center justify-between bg-[#FAFAFA] sticky top-0 z-10">
           <div>
             {subtitle && (
-              <span className="block font-mono text-[10px] text-neutral-500 uppercase tracking-widest mb-0.5">
+              <span className="block font-mono text-[10px] text-[#993333] font-bold uppercase tracking-widest mb-0.5">
                 {subtitle}
               </span>
             )}
-            <h2 id="modal-title" className="font-serif text-xl sm:text-2xl font-medium text-warm-black leading-tight">
+            <h2 id="modal-title" className="font-serif text-xl sm:text-2xl font-medium text-[#2C241E] leading-tight">
               {title}
             </h2>
           </div>
           <IconButton
             variant="ghost"
             label="Close Dialog"
-            icon={<Icons.Close className="w-5 h-5 text-warm-black" />}
+            icon={<Icons.Close className="w-5 h-5 text-[#2C241E]" />}
             onClick={onClose}
           />
         </header>
@@ -146,7 +146,7 @@ export const Modal: React.FC<ModalProps> = ({
 
         {/* Modal Footer - Sticky */}
         {footer && (
-          <footer className="px-6 py-4 border-t border-neutral-200 bg-paper/95 backdrop-blur-sm sticky bottom-0 z-10">
+          <footer className="px-6 py-4 border-t border-[#2C241E]/15 bg-[#FAFAFA] sticky bottom-0 z-10">
             {footer}
           </footer>
         )}

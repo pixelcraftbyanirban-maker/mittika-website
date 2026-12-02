@@ -114,31 +114,31 @@ export const Drawer: React.FC<DrawerProps> = ({
         aria-modal="true"
         aria-labelledby="drawer-title"
         className={`
-          absolute right-0 top-0 bottom-0 w-full ${width} bg-paper text-warm-black border-l border-neutral-300
+          absolute right-0 top-0 bottom-0 w-full ${width} bg-[#CAB29A] text-[#2C241E] border-l border-[#2C241E]/20
           flex flex-col z-50 transition-transform duration-300 ease-out outline-none
           max-md:top-auto max-md:bottom-0 max-md:max-h-[92dvh] max-md:border-t max-md:border-l-0
           rounded-none ${className}
         `}
       >
         {/* Mobile drag handle hint */}
-        <div className="md:hidden w-12 h-1 bg-neutral-300 mx-auto mt-2 mb-1" />
+        <div className="md:hidden w-12 h-1 bg-[#2C241E]/30 mx-auto mt-2 mb-1" />
 
         {/* Drawer Header */}
-        <header className="px-6 py-4 border-b border-neutral-200 flex items-center justify-between bg-paper sticky top-0 z-10">
+        <header className="px-6 py-4 border-b border-[#2C241E]/15 flex items-center justify-between bg-[#FAFAFA] sticky top-0 z-10">
           <div>
             {subtitle && (
-              <span className="block font-mono text-[10px] text-neutral-500 uppercase tracking-widest mb-0.5">
+              <span className="block font-mono text-[10px] text-[#993333] font-bold uppercase tracking-widest mb-0.5">
                 {subtitle}
               </span>
             )}
-            <h2 id="drawer-title" className="font-serif text-xl sm:text-2xl font-medium text-warm-black leading-tight">
+            <h2 id="drawer-title" className="font-serif text-xl sm:text-2xl font-medium text-[#2C241E] leading-tight">
               {title}
             </h2>
           </div>
           <IconButton
             variant="ghost"
             label="Close Drawer"
-            icon={<Icons.Close className="w-5 h-5 text-warm-black" />}
+            icon={<Icons.Close className="w-5 h-5 text-[#2C241E]" />}
             onClick={onClose}
           />
         </header>
@@ -150,7 +150,7 @@ export const Drawer: React.FC<DrawerProps> = ({
 
         {/* Drawer Footer - Sticky */}
         {footer && (
-          <footer className="px-6 py-4 border-t border-neutral-200 bg-paper/95 backdrop-blur-sm sticky bottom-0 z-10">
+          <footer className="px-6 py-4 border-t border-[#2C241E]/15 bg-[#FAFAFA] sticky bottom-0 z-10">
             {footer}
           </footer>
         )}
