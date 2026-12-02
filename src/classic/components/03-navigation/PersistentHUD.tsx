@@ -3,6 +3,7 @@ import { useNavigation } from '../../context/NavigationContext';
 import { useBag } from '../../context/BagContext';
 import { useAudio } from '../../context/AudioContext';
 import { WayfinderMenu } from './WayfinderMenu';
+import { BrandLogo } from '../../../components/04-content/BrandLogo';
 
 export const PersistentHUD: React.FC = () => {
   const { currentDestination, navigateTo, openBag } = useNavigation();
@@ -49,9 +50,10 @@ export const PersistentHUD: React.FC = () => {
         <button
           type="button"
           onClick={() => navigateTo('ENTRANCE')}
-          className="font-serif font-bold text-2xl text-warm-black hover:text-indigo-navy transition-colors tracking-wide focus-visible:outline-none"
+          aria-label="MITTKA Home"
+          className="hover:opacity-85 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay-red"
         >
-          Mittka
+          <BrandLogo className="h-7 lg:h-8 w-auto" />
         </button>
 
         <div className="w-px h-4 bg-neutral-300" aria-hidden="true" />

@@ -2,6 +2,7 @@ import React from 'react';
 import { useNavigation } from '../../context/NavigationContext';
 import { useBag } from '../../context/BagContext';
 import { useAudio } from '../../context/AudioContext';
+import { BrandLogo } from '../../../components/04-content/BrandLogo';
 
 export const MobileTopBar: React.FC = () => {
   const { navigateTo, openBag } = useNavigation();
@@ -14,9 +15,10 @@ export const MobileTopBar: React.FC = () => {
       <button
         type="button"
         onClick={() => navigateTo('ENTRANCE')}
-        className="font-serif font-bold text-xl text-warm-black tracking-wide focus-visible:outline-none"
+        aria-label="MITTKA Home"
+        className="hover:opacity-85 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay-red"
       >
-        Mittka
+        <BrandLogo className="h-6 w-auto" />
       </button>
 
       {/* Audio & Bag Actions (Figma 9:5) */}
