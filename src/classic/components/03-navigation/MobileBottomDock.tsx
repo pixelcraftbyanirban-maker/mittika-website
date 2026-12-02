@@ -54,6 +54,14 @@ export const MobileBottomDock: React.FC = () => {
       >
         ▦ LOOKBOOK
       </button>
+
+      <a
+        href="/cinematic"
+        aria-label="Switch to the cinematic experience"
+        className="h-[36px] px-2 border border-indigo-navy bg-indigo-navy text-paper font-mono font-bold text-[9px] uppercase tracking-wide flex items-center justify-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay-red"
+      >
+        CINEMATIC →
+      </a>
     </nav>
   );
 };

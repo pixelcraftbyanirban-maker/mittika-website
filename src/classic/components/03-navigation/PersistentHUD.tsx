@@ -87,8 +87,16 @@ export const PersistentHUD: React.FC = () => {
         <WayfinderMenu isOpen={isWayfinderOpen} onClose={() => setIsWayfinderOpen(false)} />
       </div>
 
-      {/* Right: Lookbook Link & Bag Drawer Trigger (Figma 46:10) */}
-      <div className="flex items-center gap-6">
+      {/* Right: Experience Switch, Lookbook Link & Bag Drawer Trigger */}
+      <div className="flex items-center gap-3 lg:gap-6">
+        <a
+          href="/cinematic"
+          aria-label="Switch to the cinematic experience"
+          className="h-[40px] px-3 bg-linen/40 text-indigo-navy border border-neutral-300 hover:border-indigo-navy hover:bg-linen/80 font-mono text-[10px] lg:text-xs uppercase tracking-wider transition-colors flex items-center justify-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay-red"
+        >
+          CINEMATIC →
+        </a>
+
         <button
           type="button"
           onClick={() => navigateTo('LOOKBOOK')}
