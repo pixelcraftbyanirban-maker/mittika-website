@@ -117,9 +117,9 @@ export const CinematicPrototype: React.FC = () => {
     }
   }, []);
 
-  const handleReturnToProduction = () => {
+  const handleReturnToClassic = () => {
     if (typeof window !== 'undefined') {
-      window.location.href = `${window.location.pathname}?experience=production`;
+      window.location.href = '/classic';
     }
   };
 
@@ -235,13 +235,13 @@ export const CinematicPrototype: React.FC = () => {
               {manualReducedMotion ? '⚡ REDUCED' : '🎬 MOTION'}
             </button>
 
-            {/* Return to production button */}
+            {/* Return to the classic website */}
             <button
               type="button"
-              onClick={handleReturnToProduction}
+              onClick={handleReturnToClassic}
               className="px-2 sm:px-3.5 py-1 bg-[#1C2A39] text-[#FAFAFA] font-bold hover:bg-[#993333] transition-colors border border-[#1C2A39] hover:border-[#993333] text-[8px] sm:text-[10px] shrink-0 whitespace-nowrap min-h-[32px] sm:min-h-[36px] flex items-center focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#993333]"
             >
-              ← RETURN
+              ← CLASSIC
             </button>
           </div>
         </header>

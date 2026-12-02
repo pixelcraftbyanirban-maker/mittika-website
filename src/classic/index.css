@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Canonical Brand Palette */
+  --color-paper: #FAFAFA;
+  --color-linen: #E3DDD5;
+  --color-warm-black: #2C241E;
+  --color-indigo-navy: #1C2A39;
+  --color-clay-red: #993333;
+  --color-warm-ochre: #E8A365;
+  --color-border-linen: #C8C2B8;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', 'Recoleta', Georgia, serif;
+  --font-body: 'Inter', 'Neutral Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  /* Universal 0px border radius */
+  --radius-none: 0px;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-radius: 0px !important; /* Enforce architectural 0px radius strictly */
+  }
+
+  html, body {
+    background-color: var(--color-linen);
+    color: var(--color-warm-black);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  /* Custom scrollbar for museum broadsheet */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-linen);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border-linen);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-indigo-navy);
+  }
+
+  /* Focus ring for accessibility */
+  :focus-visible {
+    outline: 2px solid var(--color-indigo-navy);
+    outline-offset: 2px;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

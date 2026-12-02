@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/cinematic", "destination": "/" },
+    { "source": "/classic", "destination": "/" }
+  ]
+}
