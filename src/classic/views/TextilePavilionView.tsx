@@ -2,30 +2,23 @@ import React, { useState } from 'react';
 import { useNavigation } from '../context/NavigationContext';
 import { TEXTILE_SPECIMENS } from '../data/textiles';
 import { TextileSpecimen } from '../types';
-import { AmbientVideo } from '../components/04-content/AmbientVideo';
-import { VIDEO_CATALOG } from '../data/videos';
 
 export const TextilePavilionView: React.FC = () => {
   const {
     openTextileDrawer,
     activeTextileIndex,
     selectTextileByIndex,
-    isAnyOverlayOpen,
-    isSpatialTransitioning,
   } = useNavigation();
   const [isZoomed, setIsZoomed] = useState<boolean>(true);
-  const [isPavilionMotionActive, setIsPavilionMotionActive] = useState<boolean>(false);
 
   const activeSpecimen: TextileSpecimen =
     TEXTILE_SPECIMENS[activeTextileIndex] || TEXTILE_SPECIMENS[0];
 
   const handleNextSpecimen = () => {
-    setIsPavilionMotionActive(false);
     selectTextileByIndex(activeTextileIndex + 1);
   };
 
   const handlePrevSpecimen = () => {
-    setIsPavilionMotionActive(false);
     selectTextileByIndex(activeTextileIndex - 1);
   };
 
@@ -49,7 +42,6 @@ export const TextilePavilionView: React.FC = () => {
   }, [activeTextileIndex]);
 
   const handleOpenDossier = () => {
-    setIsPavilionMotionActive(false);
     openTextileDrawer(activeSpecimen);
   };
 
@@ -65,23 +57,6 @@ export const TextilePavilionView: React.FC = () => {
         <div className="absolute inset-0 bg-linen/55 mix-blend-multiply pointer-events-none" />
       </div>
 
-      {/* User-Triggered Pavilion Spatial Motion Backdrop (ENV-03 Contextual Experience) */}
-      {isPavilionMotionActive && (
-        <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-35 z-0" aria-hidden="true">
-          <AmbientVideo
-            key={VIDEO_CATALOG.textilePavilion.canonicalPath}
-            src={VIDEO_CATALOG.textilePavilion.canonicalPath}
-            fallbackSrc={VIDEO_CATALOG.textilePavilion.originalPath}
-            poster={VIDEO_CATALOG.textilePavilion.poster}
-            className="w-full h-full"
-            objectFit="cover"
-            preload="metadata"
-            isActive={isPavilionMotionActive && !isAnyOverlayOpen && !isSpatialTransitioning}
-            ariaLabel="Chapter 06: Textile Pavilion in Fashion Gallery Rotunda Material Contemplation"
-          />
-          <div className="absolute inset-0 bg-linen/50 mix-blend-multiply pointer-events-none" />
-        </div>
-      )}
 
       {/* 14m Circular Oculus Beam Background (Figma 5:15) */}
       <div
@@ -106,32 +81,6 @@ export const TextilePavilionView: React.FC = () => {
               <span className="text-warm-black/55 uppercase tracking-wider">
                 MATERIAL DETAILS UNCONFIRMED
               </span>
-              <span className="text-neutral-300">|</span>
-              {!isPavilionMotionActive ? (
-                <button
-                  type="button"
-                  onClick={() => setIsPavilionMotionActive(true)}
-                  className="font-mono text-[9px] uppercase tracking-wider text-indigo-navy hover:text-clay-red transition-colors underline font-bold"
-                  title="Activate Chapter 06: Pavilion Spatial Environment Motion"
-                >
-                  ▷ CH 06 PAVILION VISTA
-                </button>
-              ) : (
-                <div className="flex items-center gap-1.5">
-                  <span className="font-mono text-[9px] text-ochre font-bold uppercase tracking-wider">
-                    ● CH 06 ACTIVE
-                  </span>
-                  <span className="text-neutral-300">·</span>
-                  <button
-                    type="button"
-                    onClick={() => setIsPavilionMotionActive(false)}
-                    className="font-mono text-[9px] uppercase tracking-wider text-clay-red hover:text-warm-black transition-colors underline font-bold"
-                    title="Exit Pavilion Motion"
-                  >
-                    ✕ EXIT
-                  </button>
-                </div>
-              )}
             </div>
           </div>
 
@@ -222,30 +171,6 @@ export const TextilePavilionView: React.FC = () => {
             <span className="font-bold text-clay-red uppercase tracking-wider">
               WORKING TEXTILE ENTRY 0{activeTextileIndex + 1} OF 0{TEXTILE_SPECIMENS.length}
             </span>
-            <div className="flex items-center gap-1.5">
-              {!isPavilionMotionActive ? (
-                <button
-                  type="button"
-                  onClick={() => setIsPavilionMotionActive(true)}
-                  className="font-mono text-[9px] text-indigo-navy font-bold uppercase tracking-wider underline"
-                >
-                  ▷ CH 06 VISTA
-                </button>
-              ) : (
-                <div className="flex items-center gap-1">
-                  <span className="font-mono text-[8px] text-ochre font-bold uppercase tracking-wider">
-                    ● CH 06
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setIsPavilionMotionActive(false)}
-                    className="font-mono text-[9px] text-clay-red font-bold uppercase tracking-wider underline"
-                  >
-                    ✕ EXIT
-                  </button>
-                </div>
-              )}
-            </div>
           </div>
 
           {/* Canvas */}
@@ -316,10 +241,7 @@ export const TextilePavilionView: React.FC = () => {
               key={specimen.id}
               type="button"
               aria-label={`Jump to Weave 0${idx + 1}`}
-              onClick={() => {
-                setIsPavilionMotionActive(false);
-                selectTextileByIndex(idx);
-              }}
+              onClick={() => selectTextileByIndex(idx)}
               className={`w-2.5 h-2.5 transition-colors ${
                 activeTextileIndex === idx
                   ? 'bg-indigo-navy ring-1 ring-indigo-navy'

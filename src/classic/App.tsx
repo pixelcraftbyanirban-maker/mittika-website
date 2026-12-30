@@ -15,7 +15,6 @@ import { CustomerDetailsModal } from './components/06-inquiry/CustomerDetailsMod
 import { InquiryConfirmationModal } from './components/06-inquiry/InquiryConfirmationModal';
 import { ProductDetailDrawer } from './views/ProductDetailDrawer';
 import { TextileDetailSheet } from './views/TextileDetailSheet';
-import { SpatialTransitionOverlay } from './components/04-content/SpatialTransitionOverlay';
 
 // Main Primary Views
 import { EntranceThresholdView } from './views/EntranceThresholdView';
@@ -48,7 +47,6 @@ const ExperienceRouter: React.FC = () => {
       <MobileBottomDock />
 
       {/* Global Interactive Overlays & Modals */}
-      <SpatialTransitionOverlay />
       <ProductDetailDrawer />
       <TextileDetailSheet />
       <ShoppingBagDrawer />

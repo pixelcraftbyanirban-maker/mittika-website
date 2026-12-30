@@ -1,10 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useNavigation } from '../context/NavigationContext';
 import { GARMENT_CATALOG } from '../data/catalog';
 import { Garment } from '../types';
 import { ExhibitCard } from '../components/04-content/ExhibitCard';
-import { AmbientVideo } from '../components/04-content/AmbientVideo';
-import { VIDEO_CATALOG } from '../data/videos';
 
 export const CentralFashionGalleryView: React.FC = () => {
   const {
@@ -14,13 +12,7 @@ export const CentralFashionGalleryView: React.FC = () => {
     setPlinthIndex,
     openProductDrawer,
     isAnyOverlayOpen,
-    isSpatialTransitioning,
   } = useNavigation();
-
-  // Controlled spatial exploration state (zero autoplay by default)
-  const [spatialExperienceMode, setSpatialExperienceMode] = useState<
-    'none' | 'exploration' | 'traversal'
-  >('none');
 
   const currentGarment: Garment = GARMENT_CATALOG[activePlinthIndex] || GARMENT_CATALOG[0];
 
@@ -57,16 +49,8 @@ export const CentralFashionGalleryView: React.FC = () => {
   }, [activePlinthIndex, galleryViewMode, isAnyOverlayOpen]);
 
   const handleInspectCurrentGarment = () => {
-    setSpatialExperienceMode('none');
     openProductDrawer(currentGarment);
   };
-
-  const activeGalleryVideo =
-    spatialExperienceMode === 'exploration'
-      ? VIDEO_CATALOG.galleryVista
-      : spatialExperienceMode === 'traversal'
-      ? VIDEO_CATALOG.galleryCorridor
-      : null;
 
   return (
     <div className="relative min-h-[calc(100vh-72px)] bg-linen text-warm-black flex flex-col justify-between overflow-hidden">
@@ -83,32 +67,6 @@ export const CentralFashionGalleryView: React.FC = () => {
             <div className="absolute inset-0 bg-linen/55 mix-blend-multiply pointer-events-none" />
           </div>
 
-          {/* User-Triggered Spatial Motion Backdrop (Active only when user explicitly explores) */}
-          {activeGalleryVideo && (
-            <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-35 z-0" aria-hidden="true">
-              <AmbientVideo
-                key={activeGalleryVideo.canonicalPath}
-                src={activeGalleryVideo.canonicalPath}
-                fallbackSrc={activeGalleryVideo.originalPath}
-                poster={activeGalleryVideo.poster}
-                className="w-full h-full"
-                objectFit="cover"
-                preload="metadata"
-                isActive={
-                  spatialExperienceMode !== 'none' &&
-                  galleryViewMode === 'VISTA' &&
-                  !isAnyOverlayOpen &&
-                  !isSpatialTransitioning
-                }
-                ariaLabel={
-                  spatialExperienceMode === 'exploration'
-                    ? 'Chapter 04: The Gallery Vista Spatial Colonnade Contemplation'
-                    : 'Chapter 03: The Collection Corridor Architectural Traversal'
-                }
-              />
-              <div className="absolute inset-0 bg-linen/50 mix-blend-multiply pointer-events-none" />
-            </div>
-          )}
 
           {/* Architectural Colonnade Pier A (Left) - Desktop Only (Figma 3:38) */}
           <div
@@ -133,43 +91,6 @@ export const CentralFashionGalleryView: React.FC = () => {
                 <span className="text-warm-black/55 uppercase tracking-wider">
                   WORKING CATALOG ENTRY · DETAILS UNCONFIRMED
                 </span>
-                <span className="text-neutral-300">|</span>
-                {spatialExperienceMode === 'none' ? (
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => setSpatialExperienceMode('exploration')}
-                      className="font-mono text-[9px] uppercase tracking-wider text-indigo-navy hover:text-clay-red transition-colors underline font-bold"
-                      title="Activate Chapter 04: The Gallery Vista Colonnade Contemplation"
-                    >
-                      ▷ CH 04 VISTA
-                    </button>
-                    <span className="text-neutral-300">·</span>
-                    <button
-                      type="button"
-                      onClick={() => setSpatialExperienceMode('traversal')}
-                      className="font-mono text-[9px] uppercase tracking-wider text-warm-black/70 hover:text-indigo-navy transition-colors underline font-medium"
-                      title="Activate Chapter 03: The Collection Corridor Traversal"
-                    >
-                      ▷ CH 03 CORRIDOR
-                    </button>
-                  </div>
-                ) : (
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-[9px] text-ochre font-bold uppercase tracking-wider">
-                      {spatialExperienceMode === 'exploration' ? '● CH 04: VISTA' : '● CH 03: CORRIDOR'}
-                    </span>
-                    <span className="text-neutral-300">·</span>
-                    <button
-                      type="button"
-                      onClick={() => setSpatialExperienceMode('none')}
-                      className="font-mono text-[9px] uppercase tracking-wider text-clay-red hover:text-warm-black transition-colors underline font-bold"
-                      title="Return to static plinth inspection"
-                    >
-                      ✕ RETURN
-                    </button>
-                  </div>
-                )}
               </div>
             </div>
 
@@ -219,47 +140,11 @@ export const CentralFashionGalleryView: React.FC = () => {
 
           {/* Mobile Garment Plinth Card (Figma 9:16 / 9:23) */}
           <div className="relative z-10 md:hidden w-full max-w-[360px] bg-paper border border-neutral-300 p-5 flex flex-col gap-3.5 rounded-none">
-            {/* Top Row: EXHIBIT 01 OF 05 | Interactive Spatial Explore */}
+            {/* Top Row: EXHIBIT 01 OF 05 */}
             <div className="flex items-center justify-between font-mono text-[10px]">
               <span className="font-bold text-clay-red uppercase tracking-wider">
                 WORKING ENTRY 0{activePlinthIndex + 1} OF 0{GARMENT_CATALOG.length}
               </span>
-              <div className="flex items-center gap-1.5">
-                {spatialExperienceMode === 'none' ? (
-                  <div className="flex items-center gap-1">
-                    <button
-                      type="button"
-                      onClick={() => setSpatialExperienceMode('exploration')}
-                      className="font-mono text-[9px] text-indigo-navy font-bold uppercase tracking-wider underline"
-                      title="Chapter 04 Vista"
-                    >
-                      ▷ CH 04
-                    </button>
-                    <span className="text-neutral-300">·</span>
-                    <button
-                      type="button"
-                      onClick={() => setSpatialExperienceMode('traversal')}
-                      className="font-mono text-[9px] text-warm-black/70 font-medium uppercase tracking-wider underline"
-                      title="Chapter 03 Corridor"
-                    >
-                      ▷ CH 03
-                    </button>
-                  </div>
-                ) : (
-                  <div className="flex items-center gap-1.5">
-                    <span className="font-mono text-[8px] text-ochre font-bold uppercase tracking-wider">
-                      {spatialExperienceMode === 'exploration' ? '● CH 04' : '● CH 03'}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setSpatialExperienceMode('none')}
-                      className="font-mono text-[9px] text-clay-red font-bold uppercase tracking-wider underline"
-                    >
-                      ✕ RETURN
-                    </button>
-                  </div>
-                )}
-              </div>
             </div>
 
             {/* Canvas */}
@@ -373,10 +258,7 @@ export const CentralFashionGalleryView: React.FC = () => {
           </button>
           <button
             type="button"
-            onClick={() => {
-              setSpatialExperienceMode('none');
-              setGalleryViewMode('BROADSHEET');
-            }}
+            onClick={() => setGalleryViewMode('BROADSHEET')}
             className={`h-[32px] px-3 font-mono text-[10px] uppercase tracking-wider transition-colors rounded-none border ${
               galleryViewMode === 'BROADSHEET'
                 ? 'bg-indigo-navy text-paper border-indigo-navy font-bold'
@@ -387,10 +269,7 @@ export const CentralFashionGalleryView: React.FC = () => {
           </button>
           <button
             type="button"
-            onClick={() => {
-              setSpatialExperienceMode('none');
-              setGalleryViewMode('INDEX');
-            }}
+            onClick={() => setGalleryViewMode('INDEX')}
             className={`h-[32px] px-3 font-mono text-[10px] uppercase tracking-wider transition-colors rounded-none border ${
               galleryViewMode === 'INDEX'
                 ? 'bg-indigo-navy text-paper border-indigo-navy font-bold'

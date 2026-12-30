@@ -41,7 +41,7 @@ const DESTINATIONS: { id: DestinationId; title: string; subtitle: string; icon: 
 ];
 
 export const WayfinderMenu: React.FC<WayfinderMenuProps> = ({ isOpen, onClose }) => {
-  const { currentDestination, navigateTo, triggerSpatialTransition } = useNavigation();
+  const { currentDestination, navigateTo } = useNavigation();
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -74,13 +74,7 @@ export const WayfinderMenu: React.FC<WayfinderMenuProps> = ({ isOpen, onClose })
 
   const handleSelect = (id: DestinationId) => {
     if (id !== currentDestination) {
-      if (id === 'GALLERY' && currentDestination === 'ENTRANCE') {
-        triggerSpatialTransition('GALLERY', 'ENTRANCE_DOOR');
-      } else if (id !== 'ENTRANCE' && currentDestination !== 'ENTRANCE') {
-        triggerSpatialTransition(id, 'INTER_ENVIRONMENT');
-      } else {
-        navigateTo(id);
-      }
+      navigateTo(id);
     }
     closeMenu();
   };

@@ -6,8 +6,6 @@ import { Badge } from '../components/04-content/Badge';
 import { Accordion } from '../components/04-content/Accordion';
 import { TEXTILE_SPECIMENS } from '../data/textiles';
 import { TextileSpecimen } from '../types';
-import { AmbientVideo } from '../components/04-content/AmbientVideo';
-import { VIDEO_CATALOG } from '../data/videos';
 
 export const ProductDetailDrawer: React.FC = () => {
   const { isProductDrawerOpen, closeProductDrawer, activeGarment, openTextileDrawer } =
@@ -15,7 +13,7 @@ export const ProductDetailDrawer: React.FC = () => {
   const { addItem, isSubmitting } = useBag();
 
   const [selectedSize, setSelectedSize] = useState<string>('40');
-  const [activeImageKey, setActiveImageKey] = useState<'primary' | 'detail' | 'model' | 'motion'>(
+  const [activeImageKey, setActiveImageKey] = useState<'primary' | 'detail' | 'model'>(
     'primary'
   );
   const [addedToast, setAddedToast] = useState<boolean>(false);
@@ -120,9 +118,7 @@ export const ProductDetailDrawer: React.FC = () => {
   ];
 
   const currentImageSrc =
-    activeImageKey === 'motion'
-      ? activeGarment.images.primary
-      : activeGarment.images[activeImageKey] || activeGarment.images.primary;
+    activeGarment.images[activeImageKey] || activeGarment.images.primary;
 
   return (
     <Drawer
@@ -178,43 +174,23 @@ export const ProductDetailDrawer: React.FC = () => {
           </p>
         </div>
 
-        {/* Photography & Motion Showcase */}
+        {/* Photography Showcase */}
         <div className="space-y-3">
           <div className="relative aspect-[3/4] bg-neutral-100 border border-neutral-300 overflow-hidden">
-            {activeImageKey === 'motion' ? (
-              <AmbientVideo
-                src={VIDEO_CATALOG.garmentApproach.canonicalPath}
-                fallbackSrc={VIDEO_CATALOG.garmentApproach.originalPath}
-                poster={activeGarment.images.detail || activeGarment.images.primary}
-                className="w-full h-full"
-                objectFit="cover"
-                preload="none"
-                isActive={isProductDrawerOpen && activeImageKey === 'motion'}
-                ariaLabel="Working catalog product motion preview"
-              />
-            ) : (
-              <img
-                src={currentImageSrc}
-                alt={`Unconfirmed working catalog image, ${activeImageKey} view`}
-                className="w-full h-full object-cover object-center transition-all duration-300"
-              />
-            )}
+            <img
+              src={currentImageSrc}
+              alt={`Unconfirmed working catalog image, ${activeImageKey} view`}
+              className="w-full h-full object-cover object-center transition-all duration-300"
+            />
             <div className="absolute top-3 left-3 z-10 pointer-events-none">
               <Badge variant="brand" size="sm">
                 Working catalog image
               </Badge>
             </div>
-            {activeImageKey === 'motion' && (
-              <div className="absolute bottom-3 left-3 right-3 z-10 pointer-events-none">
-                <span className="font-mono text-[9px] uppercase tracking-wider text-ochre font-bold bg-warm-black/80 px-2 py-1 border border-ochre/30 block text-center">
-                  ● CHAPTER 05 · THE GARMENT IN SPACE · ARCHITECTURAL SCALE SHIFT
-                </span>
-              </div>
-            )}
           </div>
 
-          {/* Perspective Selector Buttons (Primary, Detail, Model, Motion) */}
-          <div role="group" aria-label="Size option" className="grid grid-cols-4 gap-2">
+          {/* Perspective Selector Buttons (Primary, Detail, Model) */}
+          <div role="group" aria-label="Size option" className="grid grid-cols-3 gap-2">
             {(['primary', 'detail', 'model'] as const).map((key) => {
               if (!activeGarment.images[key]) return null;
               const isSelected = activeImageKey === key;
@@ -244,35 +220,6 @@ export const ProductDetailDrawer: React.FC = () => {
               );
             })}
 
-            {/* Motion Perspective Tab (Chapter 05) */}
-            <button
-              type="button"
-              onClick={() => setActiveImageKey('motion')}
-              aria-label="View Chapter 05 Garment Motion Perspective"
-              aria-pressed={activeImageKey === 'motion'}
-              className={`
-                relative aspect-[3/4] bg-neutral-900 border transition-all duration-150 overflow-hidden
-                ${
-                  activeImageKey === 'motion'
-                    ? 'border-indigo-navy ring-1 ring-indigo-navy'
-                    : 'border-neutral-300 opacity-70 hover:opacity-100 hover:border-neutral-400'
-                }
-              `}
-            >
-              <img
-                src={activeGarment.images.detail || activeGarment.images.primary}
-                alt="Unconfirmed working catalog motion poster"
-                className="w-full h-full object-cover filter brightness-90"
-              />
-              <span className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <span className="w-6 h-6 border border-paper bg-warm-black/50 text-paper text-[10px] flex items-center justify-center font-mono">
-                  ▷
-                </span>
-              </span>
-              <span className="absolute bottom-1 left-1 font-mono text-[8px] uppercase bg-paper/90 px-1 text-warm-black font-bold">
-                MOTION PREVIEW
-              </span>
-            </button>
           </div>
         </div>
 

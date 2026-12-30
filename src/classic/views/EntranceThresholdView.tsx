@@ -2,11 +2,10 @@ import React from 'react';
 import { useNavigation } from '../context/NavigationContext';
 
 export const EntranceThresholdView: React.FC = () => {
-  const { navigateTo, triggerSpatialTransition, isSpatialTransitioning } = useNavigation();
+  const { navigateTo } = useNavigation();
 
   const handleEnterGallery = () => {
-    if (isSpatialTransitioning) return;
-    triggerSpatialTransition('GALLERY', 'ENTRANCE_DOOR');
+    navigateTo('GALLERY');
   };
 
   return (
@@ -75,12 +74,10 @@ export const EntranceThresholdView: React.FC = () => {
           <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
             <button
               type="button"
-              disabled={isSpatialTransitioning}
-              aria-busy={isSpatialTransitioning}
               onClick={handleEnterGallery}
-              className="h-[52px] px-8 bg-indigo-navy hover:bg-clay-red active:bg-warm-black text-paper font-mono font-bold text-xs uppercase tracking-widest transition-colors duration-200 border border-indigo-navy hover:border-clay-red flex items-center justify-center rounded-none disabled:opacity-75 disabled:cursor-wait"
+              className="h-[52px] px-8 bg-indigo-navy hover:bg-clay-red active:bg-warm-black text-paper font-mono font-bold text-xs uppercase tracking-widest transition-colors duration-200 border border-indigo-navy hover:border-clay-red flex items-center justify-center rounded-none"
             >
-              {isSpatialTransitioning ? 'ENTERING SANCTUARY... ↷' : 'ENTER THE GALLERY →'}
+              ENTER THE GALLERY →
             </button>
             <button
               type="button"
@@ -127,12 +124,10 @@ export const EntranceThresholdView: React.FC = () => {
 
           <button
             type="button"
-            disabled={isSpatialTransitioning}
-            aria-busy={isSpatialTransitioning}
             onClick={handleEnterGallery}
-            className="w-full h-[52px] bg-indigo-navy hover:bg-clay-red text-paper font-mono font-bold text-xs uppercase tracking-widest transition-colors duration-200 border border-indigo-navy hover:border-clay-red flex items-center justify-center rounded-none disabled:opacity-75 disabled:cursor-wait"
+            className="w-full h-[52px] bg-indigo-navy hover:bg-clay-red text-paper font-mono font-bold text-xs uppercase tracking-widest transition-colors duration-200 border border-indigo-navy hover:border-clay-red flex items-center justify-center rounded-none"
           >
-            {isSpatialTransitioning ? 'ENTERING SANCTUARY... ↷' : 'ENTER THE GALLERY →'}
+            ENTER THE GALLERY →
           </button>
 
           <button
